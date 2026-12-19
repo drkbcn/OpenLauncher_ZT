@@ -1,0 +1,500 @@
+{
+ "format": 1,
+ "id": "dual-view",
+ "name": "Dual View",
+ "author": "OpenLauncher",
+ "version": "1.1",
+ "description": "Front and rear cameras on most of the screen, riding data in a strip below.",
+ "fonts": [
+  "fonts/SairaSemiCondensed-Medium.ttf",
+  "fonts/SairaSemiCondensed-SemiBold.ttf",
+  "fonts/SairaSemiCondensed-Bold.ttf"
+ ],
+ "vars": {
+  "rpm_max": 12000,
+  "rpm_red": 10000
+ },
+ "defaults": {
+  "font": "Saira SemiCondensed",
+  "weight": 500,
+  "size": 18,
+  "color": "#e8eef3"
+ },
+ "background": "#000000",
+ "elements": [
+  {
+   "type": "camera",
+   "id": "cameras",
+   "rect": [
+    0,
+    0,
+    1024,
+    452
+   ],
+   "source": "dual"
+  },
+  {
+   "type": "shape",
+   "rect": [
+    12,
+    12,
+    150,
+    30
+   ],
+   "corner": 15,
+   "fill": "#a0000000"
+  },
+  {
+   "type": "shape",
+   "center": [
+    30,
+    27
+   ],
+   "radius": 5,
+   "fill": "dvr_connected ? '#ff3b2f' : '#8794a1'",
+   "opacity": "dvr_connected ? 0.6 + 0.4 * sin(time * 4) : 1"
+  },
+  {
+   "type": "text",
+   "rect": [
+    42,
+    12,
+    120,
+    30
+   ],
+   "size": 14,
+   "weight": 600,
+   "text": "{dvr_connected ? 'FRONT · REAR' : 'NO DVR'}"
+  },
+  {
+   "type": "shape",
+   "rect": [
+    0,
+    452,
+    1024,
+    148
+   ],
+   "fill": {
+    "linear": [
+     0,
+     452,
+     0,
+     600
+    ],
+    "stops": [
+     [
+      0,
+      "#0d1218"
+     ],
+     [
+      1,
+      "#030405"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "shape",
+   "rect": [
+    0,
+    452,
+    1024,
+    2
+   ],
+   "fill": "#2fd3ff",
+   "glow": {
+    "passes": 3,
+    "spread": 3,
+    "alpha": 0.25
+   }
+  },
+  {
+   "type": "path",
+   "d": "M0 15 L16 0 L16 9 L34 9 L34 21 L16 21 L16 30 Z",
+   "rect": [
+    16,
+    470,
+    34,
+    30
+   ],
+   "viewBox": [
+    0,
+    0,
+    34,
+    30
+   ],
+   "fill": "turn_left ? '#3ee08a' : '#1fffffff'"
+  },
+  {
+   "type": "path",
+   "d": "M34 15 L18 0 L18 9 L0 9 L0 21 L18 21 L18 30 Z",
+   "rect": [
+    974,
+    470,
+    34,
+    30
+   ],
+   "viewBox": [
+    0,
+    0,
+    34,
+    30
+   ],
+   "fill": "turn_right ? '#3ee08a' : '#1fffffff'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    60,
+    458,
+    200,
+    110
+   ],
+   "align": "right",
+   "text": "{speed}",
+   "size": 96,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "rect": [
+    266,
+    522,
+    80,
+    30
+   ],
+   "text": "{speed_unit}",
+   "size": 18,
+   "color": "#8794a1"
+  },
+  {
+   "type": "text",
+   "rect": [
+    266,
+    470,
+    70,
+    56
+   ],
+   "text": "{gear_text}",
+   "size": 50,
+   "weight": 700,
+   "color": "neutral ? '#3ee08a' : '#2fd3ff'"
+  },
+  {
+   "type": "bar",
+   "rect": [
+    360,
+    476,
+    420,
+    18
+   ],
+   "min": 0,
+   "max": "rpm_max",
+   "value": "rpm",
+   "segments": 30,
+   "gap": 3,
+   "track": "#14ffffff",
+   "fill": "rpm >= rpm_red ? '#ff3b2f' : '#2fd3ff'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    360,
+    498,
+    420,
+    22
+   ],
+   "size": 15,
+   "color": "#8794a1",
+   "spans": [
+    {
+     "text": "{rpm} rpm",
+     "width": 150
+    },
+    {
+     "text": "FUEL"
+    }
+   ]
+  },
+  {
+   "type": "bar",
+   "rect": [
+    570,
+    502,
+    210,
+    14
+   ],
+   "min": 0,
+   "max": 8,
+   "value": "fuel_bars",
+   "segments": 8,
+   "gap": 3,
+   "track": "#14ffffff",
+   "fill": "fuel_bars <= 1 ? '#ff3b2f' : '#e8eef3'"
+  },
+  {
+   "type": "group",
+   "elements": [
+    {
+     "type": "group",
+     "comment": "icon high_beam",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        373.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 27 10 L 31 10 C 39 10 43 16 43 24 C 43 32 39 38 31 38 L 27 38 Z M 5 13 L 21 13 M 5 20 L 21 20 M 5 27 L 21 27 M 5 34 L 21 34",
+       "stroke": {
+        "color": "time < 1.2 || high_beam ? '#4a9bff' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon fog",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        423.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 28 9 L 31 9 C 39 9 43 15 43 23 C 43 31 39 37 31 37 L 28 37 Z M 5 15 L 23 20 M 5 23 L 23 28 M 5 31 L 23 36 M 15 8 C 11 13 19 17 15 23 C 11 29 19 33 15 40",
+       "stroke": {
+        "color": "time < 1.2 || fog ? '#3ee08a' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon abs",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        473.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 9 13 C 4 19 4 29 9 35 M 39 13 C 44 19 44 29 39 35 M 12 30 L 15 18 L 18 30 M 13 26 L 17 26 M 21 30 L 21 18 L 24 18 C 29 18 29 24 24 24 L 21 24 M 24 24 C 29 24 30 30 24 30 L 21 30 M 35 19 C 29 16 29 22 33 24 C 38 26 37 32 31 29",
+       "stroke": {
+        "color": "time < 1.2 || abs ? '#ffb020' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon engine",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        523.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 12 10 L 29 10 M 20 10 L 20 15 M 8 19 L 12 19 L 16 15 L 30 15 L 34 19 L 39 19 L 39 23 L 43 23 L 43 33 L 37 33 L 34 37 L 16 37 L 12 33 L 8 33 Z M 5 21 L 5 31 M 5 26 L 8 26",
+       "stroke": {
+        "color": "time < 1.2 || engine ? '#ffb020' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon tcs_off",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        573.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 24 5 C 19 5 16 8 16 14 C 16 20 19 24 24 24 C 29 24 32 20 32 14 C 32 8 29 5 24 5 Z M 21 9 L 27 13 M 21 15 L 27 19 M 7 27 C 10 23 13 23 16 27 M 32 27 C 35 23 38 23 41 27 M 9 33 C 5 33 5 41 9 41 C 13 41 13 33 9 33 Z M 18 41 L 18 33 L 23 33 M 18 37 L 22 37 M 28 41 L 28 33 L 33 33 M 28 37 L 32 37",
+       "stroke": {
+        "color": "time < 1.2 || tcs_off ? '#ffb020' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon service",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        623.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 32 5 C 27 5 23 8 22 13 C 21 15 21 18 22 20 L 6 36 C 4 38 4 41 6 42 C 8 44 11 44 13 42 L 29 26 C 31 27 34 27 36 26 C 41 24 43 20 43 15 L 35 21 L 29 19 L 27 13 L 33 5 Z M 8 39 C 8 40 9 41 10 41 C 11 41 12 40 12 39 C 12 38 11 37 10 37 C 9 37 8 38 8 39 Z",
+       "fill": "time < 1.2 || service ? '#ffb020' : '#26ffffff'"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon tpms",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        673.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 11 9 C 5 17 5 31 11 39 L 37 39 C 43 31 43 17 37 9 M 15 34 L 15 39 M 24 34 L 24 39 M 33 34 L 33 39 M 24 14 L 24 25 M 24 30 L 24 30.1",
+       "stroke": {
+        "color": "time < 1.2 || tpms_alarm ? '#ff3b2f' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "comment": "icon cruise",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        723.0,
+        533,
+        30,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 9 36 C 6 33 5 29 5 25 C 5 14 13 7 24 7 C 35 7 43 14 43 25 C 43 29 42 33 39 36 M 10 36 L 38 36 M 13 19 L 15 20 M 24 13 L 24 15 M 35 19 L 33 20 M 24 29 L 33 22 M 29 22 L 33 22 L 32 26",
+       "stroke": {
+        "color": "time < 1.2 || cruise_active ? '#3ee08a' : '#26ffffff'",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    800,
+    466,
+    160,
+    50
+   ],
+   "align": "right",
+   "text": "{clock}",
+   "size": 40,
+   "weight": 600
+  },
+  {
+   "type": "text",
+   "rect": [
+    790,
+    518,
+    170,
+    24
+   ],
+   "align": "right",
+   "size": 16,
+   "color": "#8794a1",
+   "text": "{has_water_temp ? water_temp + ' °C' : '-- °C'} · {fixed(volt, 1)} V"
+  },
+  {
+   "type": "text",
+   "rect": [
+    790,
+    544,
+    170,
+    24
+   ],
+   "align": "right",
+   "size": 16,
+   "color": "#8794a1",
+   "text": "{fixed(trip, 1)} {dist_unit}"
+  },
+    {"type": "bluetooth", "id": "bt", "rect": [894, 15, 24, 30], "comment": "Bluetooth mark: shown only while connected (bt_connected). Put it where it fits this layout; without this element the launcher draws a fallback badge at the top right."}
+  ]
+}

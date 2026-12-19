@@ -1,0 +1,1575 @@
+{
+ "format": 1,
+ "id": "amber-cockpit-1280x720",
+ "name": "Amber Cockpit 1280x720",
+ "author": "MotoNaviAP",
+ "version": "0.1",
+ "description": "Car-style cluster in BMW amber: speed 0-220 and revs 0-10 on both sides of a large soft-edged camera window. Hold LEFT switches rear/front. Laid out for 1280x720 panels.",
+ "vars": {
+ },
+ "fonts": [
+  "fonts/SairaSemiCondensed-Medium.ttf",
+  "fonts/SairaSemiCondensed-SemiBold.ttf",
+  "fonts/SairaSemiCondensed-Bold.ttf",
+  "fonts/SairaSemiCondensed-ExtraBold.ttf"
+ ],
+ "defaults": {
+  "font": "Saira SemiCondensed",
+  "size": 18,
+  "weight": 500,
+  "color": "#ffffff"
+ },
+ "background": "#040201",
+ "elements": [
+  {
+   "type": "shape",
+   "id": "backdrop",
+   "rect": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "fill": {
+    "linear": [
+     0,
+     0,
+     0,
+     720
+    ],
+    "stops": [
+     [
+      0,
+      "#0c0702"
+     ],
+     [
+      0.15,
+      "#040201"
+     ],
+     [
+      0.75,
+      "#040201"
+     ],
+     [
+      1,
+      "#020100"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "group",
+   "translate": [
+    0,
+    0.0
+   ],
+   "elements": [
+    {
+     "type": "group",
+     "scale": 1.2,
+     "elements": [
+      {
+       "type": "shape",
+       "comment": "soft light behind the gauges",
+       "rect": [
+        -170,
+        0,
+        700,
+        600
+       ],
+       "shape": "ellipse",
+       "fill": {
+        "radial": [
+         180,
+         290,
+         350
+        ],
+        "stops": [
+         [
+          0,
+          "#16ff7a10"
+         ],
+         [
+          1,
+          "#00000000"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "translate": [
+    51.2,
+    0.0
+   ],
+   "elements": [
+    {
+     "type": "group",
+     "scale": 1.2,
+     "elements": [
+      {
+       "type": "shape",
+       "rect": [
+        494,
+        0,
+        700,
+        600
+       ],
+       "shape": "ellipse",
+       "fill": {
+        "radial": [
+         844,
+         290,
+         350
+        ],
+        "stops": [
+         [
+          0,
+          "#16ff7a10"
+         ],
+         [
+          1,
+          "#00000000"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "translate": [
+    25.6,
+    0.0
+   ],
+   "elements": [
+    {
+     "type": "group",
+     "scale": 1.2,
+     "elements": [
+      {
+       "type": "camera",
+       "id": "camera",
+       "rect": [
+        189.6,
+        108.65,
+        644.8,
+        362.7
+       ],
+       "source": "ok_presses % 2 == 1 ? 'front' : 'rear'"
+      },
+      {
+       "type": "shape",
+       "rect": [
+        189.6,
+        108.65,
+        14.0,
+        362.7
+       ],
+       "fill": {
+        "linear": [
+         189.6,
+         0,
+         203.6,
+         0
+        ],
+        "stops": [
+         [
+          0,
+          "#ff040201"
+         ],
+         [
+          1,
+          "#00040201"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "shape",
+       "rect": [
+        820.4,
+        108.65,
+        14.0,
+        362.7
+       ],
+       "fill": {
+        "linear": [
+         834.4,
+         0,
+         820.4,
+         0
+        ],
+        "stops": [
+         [
+          0,
+          "#ff040201"
+         ],
+         [
+          1,
+          "#00040201"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "shape",
+       "rect": [
+        189.6,
+        108.65,
+        644.8,
+        14.0
+       ],
+       "fill": {
+        "linear": [
+         0,
+         108.65,
+         0,
+         122.65
+        ],
+        "stops": [
+         [
+          0,
+          "#ff040201"
+         ],
+         [
+          1,
+          "#00040201"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "shape",
+       "rect": [
+        189.6,
+        457.35,
+        644.8,
+        14.0
+       ],
+       "fill": {
+        "linear": [
+         0,
+         471.35,
+         0,
+         457.35
+        ],
+        "stops": [
+         [
+          0,
+          "#ff040201"
+         ],
+         [
+          1,
+          "#00040201"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "comment": "no DVR: say so in the window",
+       "rect": [
+        189.6,
+        275.0,
+        644.8,
+        30
+       ],
+       "align": "center",
+       "text": "CAMERA OFF",
+       "size": 15,
+       "weight": 600,
+       "color": "#88ff9b21",
+       "visible": "!dvr_connected"
+      },
+      {
+       "type": "group",
+       "id": "camera-labels",
+       "visible": "dvr_connected",
+       "elements": [
+        {
+         "type": "shape",
+         "rect": [
+          470,
+          427.35,
+          84,
+          24
+         ],
+         "corner": 12,
+         "fill": "#99000000"
+        },
+        {
+         "type": "shape",
+         "center": [
+          484,
+          439.35
+         ],
+         "radius": 4,
+         "fill": "#ff3b30",
+         "opacity": "0.55 + 0.45 * sin(time * 4)"
+        },
+        {
+         "type": "text",
+         "rect": [
+          492,
+          427.35,
+          60,
+          24
+         ],
+         "align": "center",
+         "text": "{ok_presses % 2 == 1 ? 'FRONT' : 'REAR'}",
+         "size": 12,
+         "weight": 700
+        },
+        {
+         "type": "group",
+         "comment": "big name for 2 s after OK",
+         "opacity": "clamp((2 - ok_age) / 0.4, 0, 1)",
+         "visible": "ok_age < 2",
+         "elements": [
+          {
+           "type": "shape",
+           "rect": [
+            412,
+            268.0,
+            200,
+            44
+           ],
+           "corner": 22,
+           "fill": "#b0000000"
+          },
+          {
+           "type": "text",
+           "rect": [
+            412,
+            268.0,
+            200,
+            44
+           ],
+           "align": "center",
+           "text": "{ok_presses % 2 == 1 ? 'FRONT' : 'REAR'} CAMERA",
+           "size": 18,
+           "weight": 700
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "comment": "teach it: shown for 10 s until OK is used",
+       "visible": "time < 10 && ok_presses == 0 && dvr_connected && !projecting",
+       "opacity": "clamp((10 - time) / 1, 0, 1)",
+       "elements": [
+        {
+         "type": "shape",
+         "rect": [
+          408,
+          134.65,
+          216,
+          32
+         ],
+         "corner": 16,
+         "fill": "#b0000000"
+        },
+        {
+         "type": "shape",
+         "rect": [
+          416,
+          138.65,
+          80,
+          24
+         ],
+         "corner": 5,
+         "fill": "#22ffffff",
+         "border": {
+          "color": "#66ffffff",
+          "width": 1
+         }
+        },
+        {
+         "type": "text",
+         "rect": [
+          416,
+          138.65,
+          80,
+          24
+         ],
+         "align": "center",
+         "text": "{camera_key}",
+         "size": 13,
+         "weight": 700
+        },
+        {
+         "type": "text",
+         "rect": [
+          504,
+          138.65,
+          112,
+          24
+         ],
+         "text": "switch camera",
+         "size": 13,
+         "color": "#d0dae3"
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "centre-info",
+       "opacity": "clamp((time - 0.2) / 0.8, 0, 1)",
+       "elements": [
+        {
+         "type": "text",
+         "rect": [
+          242,
+          487,
+          250,
+          30
+         ],
+         "align": "right",
+         "size": 22,
+         "weight": 600,
+         "spans": [
+          {
+           "text": "ODO ",
+           "size": 15,
+           "weight": 500,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{round(odo)} {dist_unit}",
+           "color": "'#ffffff'"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "rect": [
+          532,
+          487,
+          250,
+          30
+         ],
+         "align": "left",
+         "size": 22,
+         "weight": 600,
+         "spans": [
+          {
+           "text": "AVG ",
+           "size": 15,
+           "weight": 500,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{avg_speed} km/h",
+           "color": "'#ffffff'"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "rect": [
+          346,
+          62,
+          150,
+          16
+         ],
+         "size": 12,
+         "color": "#c4ae92",
+         "text": "FUEL"
+        },
+        {
+         "type": "bar",
+         "rect": [
+          346,
+          82,
+          150,
+          9
+         ],
+         "min": 0,
+         "max": 8,
+         "value": "fuel_bars",
+         "segments": 8,
+         "gap": 3,
+         "corner": 1.5,
+         "track": "#22ffffff",
+         "fill": "fuel_bars <= 1 ? (sin(time * 6) > 0 ? '#ff3b30' : '#66ff3b30') : '#ffffff'"
+        },
+        {
+         "type": "text",
+         "rect": [
+          528,
+          62,
+          150,
+          16
+         ],
+         "size": 12,
+         "color": "#c4ae92",
+         "text": "COOLANT {has_water_temp ? water_temp + ' °C' : '--'}"
+        },
+        {
+         "type": "bar",
+         "rect": [
+          528,
+          82,
+          150,
+          9
+         ],
+         "min": 40,
+         "max": 120,
+         "value": "water_temp",
+         "segments": 8,
+         "gap": 3,
+         "corner": 1.5,
+         "track": "#22ffffff",
+         "fill": "water_temp >= 105 ? '#ff3b30' : '#ff9b21'"
+        },
+        {
+         "type": "path",
+         "d": "M512 491 L512 513",
+         "stroke": {
+          "color": "#66ff9b21",
+          "width": 1
+         }
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "lamps",
+       "elements": [
+        {
+         "type": "group",
+         "comment": "icon high_beam",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            336,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 27 10 L 31 10 C 39 10 43 16 43 24 C 43 32 39 38 31 38 L 27 38 Z M 5 13 L 21 13 M 5 20 L 21 20 M 5 27 L 21 27 M 5 34 L 21 34",
+           "stroke": {
+            "color": "time < 1.2 || high_beam ? '#4a9bff' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon fog",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            382,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 28 9 L 31 9 C 39 9 43 15 43 23 C 43 31 39 37 31 37 L 28 37 Z M 5 15 L 23 20 M 5 23 L 23 28 M 5 31 L 23 36 M 15 8 C 11 13 19 17 15 23 C 11 29 19 33 15 40",
+           "stroke": {
+            "color": "time < 1.2 || fog ? '#3ee08a' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon abs",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            428,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 9 13 C 4 19 4 29 9 35 M 39 13 C 44 19 44 29 39 35 M 12 30 L 15 18 L 18 30 M 13 26 L 17 26 M 21 30 L 21 18 L 24 18 C 29 18 29 24 24 24 L 21 24 M 24 24 C 29 24 30 30 24 30 L 21 30 M 35 19 C 29 16 29 22 33 24 C 38 26 37 32 31 29",
+           "stroke": {
+            "color": "time < 1.2 || abs ? '#ffb020' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon engine",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            474,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 12 10 L 29 10 M 20 10 L 20 15 M 8 19 L 12 19 L 16 15 L 30 15 L 34 19 L 39 19 L 39 23 L 43 23 L 43 33 L 37 33 L 34 37 L 16 37 L 12 33 L 8 33 Z M 5 21 L 5 31 M 5 26 L 8 26",
+           "stroke": {
+            "color": "time < 1.2 || engine ? '#ffb020' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon tcs_off",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            520,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 24 5 C 19 5 16 8 16 14 C 16 20 19 24 24 24 C 29 24 32 20 32 14 C 32 8 29 5 24 5 Z M 21 9 L 27 13 M 21 15 L 27 19 M 7 27 C 10 23 13 23 16 27 M 32 27 C 35 23 38 23 41 27 M 9 33 C 5 33 5 41 9 41 C 13 41 13 33 9 33 Z M 18 41 L 18 33 L 23 33 M 18 37 L 22 37 M 28 41 L 28 33 L 33 33 M 28 37 L 32 37",
+           "stroke": {
+            "color": "time < 1.2 || tcs_off ? '#ffb020' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon service",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            566,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 32 5 C 27 5 23 8 22 13 C 21 15 21 18 22 20 L 6 36 C 4 38 4 41 6 42 C 8 44 11 44 13 42 L 29 26 C 31 27 34 27 36 26 C 41 24 43 20 43 15 L 35 21 L 29 19 L 27 13 L 33 5 Z M 8 39 C 8 40 9 41 10 41 C 11 41 12 40 12 39 C 12 38 11 37 10 37 C 9 37 8 38 8 39 Z",
+           "fill": "time < 1.2 || service ? '#ffb020' : '#22ffffff'"
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon tpms",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            612,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 11 9 C 5 17 5 31 11 39 L 37 39 C 43 31 43 17 37 9 M 15 34 L 15 39 M 24 34 L 24 39 M 33 34 L 33 39 M 24 14 L 24 25 M 24 30 L 24 30.1",
+           "stroke": {
+            "color": "time < 1.2 || tpms_alarm ? '#ff3b2f' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        },
+        {
+         "type": "group",
+         "comment": "icon cruise",
+         "elements": [
+          {
+           "type": "path",
+           "rect": [
+            658,
+            12,
+            30,
+            30
+           ],
+           "viewBox": [
+            0,
+            0,
+            48,
+            48
+           ],
+           "d": "M 9 36 C 6 33 5 29 5 25 C 5 14 13 7 24 7 C 35 7 43 14 43 25 C 43 29 42 33 39 36 M 10 36 L 38 36 M 13 19 L 15 20 M 24 13 L 24 15 M 35 19 L 33 20 M 24 29 L 33 22 M 29 22 L 33 22 L 32 26",
+           "stroke": {
+            "color": "time < 1.2 || cruise_active ? '#3ee08a' : '#22ffffff'",
+            "width": 3.5,
+            "cap": "round",
+            "join": "round"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "bottom-centre",
+       "opacity": "clamp((time - 0.2) / 0.8, 0, 1)",
+       "elements": [
+        {
+         "type": "text",
+         "rect": [
+          90,
+          9,
+          230,
+          36
+         ],
+         "size": 30,
+         "weight": 600,
+         "text": "{clock}",
+         "align": "right"
+        },
+        {
+         "type": "text",
+         "rect": [
+          252,
+          540,
+          520,
+          44
+         ],
+         "align": "center",
+         "size": 28,
+         "weight": 600,
+         "visible": "tpms_enabled",
+         "spans": [
+          {
+           "text": "F ",
+           "size": 19,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{tpms_front_text}",
+           "color": "tpms_front_alarm ? '#ff3b30' : '#ffffff'"
+          },
+          {
+           "text": " {pressure_unit}",
+           "size": 19,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{tpms_front_has_temp ? '  ' + round(tpms_front_temp) + ' °C' : ''}",
+           "size": 19,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "   R ",
+           "size": 19,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{tpms_rear_text}",
+           "color": "tpms_rear_alarm ? '#ff3b30' : '#ffffff'"
+          },
+          {
+           "text": " {pressure_unit}",
+           "size": 19,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{tpms_rear_has_temp ? '  ' + round(tpms_rear_temp) + ' °C' : ''}",
+           "size": 19,
+           "color": "#c4ae92"
+          }
+         ]
+        },
+        {
+         "type": "shape",
+         "rect": [
+          830,
+          15,
+          46,
+          24
+         ],
+         "corner": 12,
+         "fill": "#33ffb020",
+         "border": {
+          "color": "#ffb020",
+          "width": 1.2
+         },
+         "visible": "has_air_temp && air_temp <= 3"
+        },
+        {
+         "type": "text",
+         "rect": [
+          830,
+          15,
+          46,
+          24
+         ],
+         "align": "center",
+         "text": "ICE",
+         "size": 12,
+         "weight": 700,
+         "color": "#ffb020",
+         "visible": "has_air_temp && air_temp <= 3"
+        },
+        {
+         "type": "text",
+         "rect": [
+          704,
+          9,
+          120,
+          36
+         ],
+         "align": "left",
+         "size": 30,
+         "weight": 600,
+         "text": "{has_air_temp ? (air_temp > 0 ? '+' : '') + air_temp + ' °C' : '--'}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "translate": [
+    0,
+    0.0
+   ],
+   "elements": [
+    {
+     "type": "group",
+     "scale": 1.2,
+     "elements": [
+      {
+       "type": "group",
+       "id": "speed-gauge",
+       "elements": [
+        {
+         "type": "arc",
+         "center": [
+          330,
+          290
+         ],
+         "start": 210,
+         "end": 330,
+         "min": 0,
+         "max": "speed_scale",
+         "radius": 280,
+         "width": 4,
+         "color": "#40ff9b21",
+         "cap": "flat"
+        },
+        {
+         "type": "arc",
+         "id": "value",
+         "center": [
+          330,
+          290
+         ],
+         "start": 210,
+         "end": 330,
+         "min": 0,
+         "max": "speed_scale",
+         "to": "(time < 1.6 ? speed_scale * sin(clamp(time / 1.6, 0, 1) * 3.14159) : speed)",
+         "radius": 280,
+         "width": 6,
+         "cap": "flat",
+         "color": "#ff9b21",
+         "glow": {
+          "color": "#ff9b21",
+          "passes": 2,
+          "spread": 4,
+          "alpha": 0.35
+         }
+        },
+        {
+         "type": "ticks",
+         "center": [
+          330,
+          290
+         ],
+         "start": 210,
+         "end": 330,
+         "min": 0,
+         "max": "speed_scale",
+         "from": 0,
+         "to": "speed_scale",
+         "step": 5,
+         "marks": {
+          "inner": 268,
+          "outer": 277,
+          "width": 2,
+          "color": "#b0ff9b21"
+         }
+        },
+        {
+         "type": "ticks",
+         "center": [
+          330,
+          290
+         ],
+         "start": 210,
+         "end": 330,
+         "min": 0,
+         "max": "speed_scale",
+         "from": 0,
+         "to": "speed_scale",
+         "step": 10,
+         "marks": {
+          "inner": 258,
+          "outer": 277,
+          "width": 3,
+          "color": "'#ff9b21'"
+         }
+        },
+        {
+         "type": "ticks",
+         "center": [
+          330,
+          290
+         ],
+         "start": 210,
+         "end": 330,
+         "min": 0,
+         "max": "speed_scale",
+         "from": 0,
+         "to": "speed_scale",
+         "step": 20,
+         "labels": {
+          "text": "{v}",
+          "radius": 234,
+          "box": [
+           70,
+           30
+          ],
+          "size": 24,
+          "weight": 700,
+          "color": "'#ffffff'"
+         }
+        },
+        {
+         "type": "group",
+         "id": "needle",
+         "origin": [
+          330,
+          290
+         ],
+         "rotate": "210 + (330 - 210) * clamp((time < 1.6 ? speed_scale * sin(clamp(time / 1.6, 0, 1) * 3.14159) : speed) / speed_scale, 0, 1)",
+         "elements": [
+          {
+           "type": "path",
+           "d": "M325 6 L335 6 L333 84 L327 84 Z",
+           "fill": "#40ff9b21"
+          },
+          {
+           "type": "path",
+           "d": "M328 8 L332 8 L331.2 80 L328.8 80 Z",
+           "fill": "#ffffff"
+          }
+         ]
+        }
+       ],
+       "translate": [
+        -28,
+        0
+       ]
+      },
+      {
+       "type": "group",
+       "id": "left-info",
+       "opacity": "clamp((time - 0.2) / 0.8, 0, 1)",
+       "elements": [
+        {
+         "type": "text",
+         "rect": [
+          20,
+          200,
+          180,
+          26
+         ],
+         "align": "right",
+         "text": "CRUISE {cruise_speed}",
+         "size": 15,
+         "weight": 700,
+         "color": "#3ee08a",
+         "visible": "cruise_active"
+        },
+        {
+         "type": "path",
+         "d": "M110 232 L200 232",
+         "stroke": {
+          "color": "#88ff9b21",
+          "width": 2
+         }
+        },
+        {
+         "type": "text",
+         "id": "speed",
+         "rect": [
+          20,
+          236,
+          180,
+          92
+         ],
+         "align": "right",
+         "text": "{speed}",
+         "size": "speed >= 100 ? 70 : 80",
+         "weight": 700,
+         "stretch": 80
+        },
+        {
+         "type": "text",
+         "rect": [
+          20,
+          324,
+          180,
+          24
+         ],
+         "align": "right",
+         "text": "{speed_unit}",
+         "size": 17,
+         "color": "#c4ae92"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "d": "M0 15 L16 0 L16 9 L34 9 L34 21 L16 21 L16 30 Z",
+       "rect": [
+        24,
+        14,
+        34,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        34,
+        30
+       ],
+       "fill": "turn_left ? '#3ee08a' : '#1fffffff'"
+      },
+      {
+       "type": "path",
+       "d": [
+        "M24 532 L330 532"
+       ],
+       "stroke": {
+        "color": "#66ff9b21",
+        "width": 1.5
+       }
+      },
+      {
+       "type": "group",
+       "id": "bottom-left",
+       "opacity": "clamp((time - 0.2) / 0.8, 0, 1)",
+       "elements": [
+        {
+         "type": "path",
+         "comment": "fuel pump",
+         "rect": [
+          26,
+          552,
+          20,
+          24
+         ],
+         "viewBox": [
+          0,
+          0,
+          20,
+          24
+         ],
+         "d": "M2 2 H12 V22 H2 Z M4 4 V10 H10 V4 Z M12 8 L17 11 V19 A1.5 1.5 0 0 1 14 19 V14 H12",
+         "fill": "fuel_bars <= 1 ? '#ff3b30' : '#d2c0a6'"
+        },
+        {
+         "type": "text",
+         "rect": [
+          54,
+          546,
+          130,
+          34
+         ],
+         "size": 24,
+         "weight": 600,
+         "text": "{round(range)} {dist_unit}"
+        },
+        {
+         "type": "text",
+         "rect": [
+          170,
+          546,
+          190,
+          34
+         ],
+         "align": "left",
+         "size": 24,
+         "weight": 600,
+         "spans": [
+          {
+           "text": "USE ",
+           "size": 15,
+           "weight": 500,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{fixed(avg_fuel, 1)} l/100",
+           "color": "'#ffffff'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "translate": [
+    51.2,
+    0.0
+   ],
+   "elements": [
+    {
+     "type": "group",
+     "scale": 1.2,
+     "elements": [
+      {
+       "type": "group",
+       "id": "rpm-gauge",
+       "elements": [
+        {
+         "type": "arc",
+         "center": [
+          694,
+          290
+         ],
+         "start": 150,
+         "end": 30,
+         "min": 0,
+         "max": "rpm_scale",
+         "radius": 280,
+         "width": 4,
+         "color": "#40ff9b21",
+         "cap": "flat"
+        },
+        {
+         "type": "arc",
+         "center": [
+          694,
+          290
+         ],
+         "start": 150,
+         "end": 30,
+         "min": 0,
+         "max": "rpm_scale",
+         "from": "(rpm_scale - 1500)",
+         "to": "rpm_scale",
+         "radius": 274,
+         "width": 10,
+         "color": "#66ff3b30",
+         "cap": "flat"
+        },
+        {
+         "type": "arc",
+         "id": "value",
+         "center": [
+          694,
+          290
+         ],
+         "start": 150,
+         "end": 30,
+         "min": 0,
+         "max": "rpm_scale",
+         "to": "(time < 1.6 ? rpm_scale * sin(clamp(time / 1.6, 0, 1) * 3.14159) : rpm)",
+         "radius": 280,
+         "width": 6,
+         "cap": "flat",
+         "color": "(time < 1.6 ? rpm_scale * sin(clamp(time / 1.6, 0, 1) * 3.14159) : rpm) >= (rpm_scale - 1500) ? '#ff3b30' : '#ff9b21'",
+         "glow": {
+          "color": "#ff9b21",
+          "passes": 2,
+          "spread": 4,
+          "alpha": 0.35
+         }
+        },
+        {
+         "type": "ticks",
+         "center": [
+          694,
+          290
+         ],
+         "start": 150,
+         "end": 30,
+         "min": 0,
+         "max": "rpm_scale / 1000",
+         "from": 0,
+         "to": "rpm_scale / 1000",
+         "step": 0.5,
+         "marks": {
+          "inner": 268,
+          "outer": 277,
+          "width": 2,
+          "color": "#b0ff9b21"
+         }
+        },
+        {
+         "type": "ticks",
+         "center": [
+          694,
+          290
+         ],
+         "start": 150,
+         "end": 30,
+         "min": 0,
+         "max": "rpm_scale / 1000",
+         "from": 0,
+         "to": "rpm_scale / 1000",
+         "step": 1,
+         "marks": {
+          "inner": 258,
+          "outer": 277,
+          "width": 3,
+          "color": "v >= 8.5 ? '#ff3b30' : '#ff9b21'"
+         }
+        },
+        {
+         "type": "ticks",
+         "center": [
+          694,
+          290
+         ],
+         "start": 150,
+         "end": 30,
+         "min": 0,
+         "max": "rpm_scale / 1000",
+         "from": 0,
+         "to": "rpm_scale / 1000",
+         "step": 1,
+         "labels": {
+          "text": "{v}",
+          "radius": 234,
+          "box": [
+           70,
+           30
+          ],
+          "size": 24,
+          "weight": 700,
+          "color": "v >= 8.5 ? '#ff3b30' : '#ffffff'"
+         }
+        },
+        {
+         "type": "group",
+         "id": "needle",
+         "origin": [
+          694,
+          290
+         ],
+         "rotate": "150 + (30 - 150) * clamp((time < 1.6 ? rpm_scale * sin(clamp(time / 1.6, 0, 1) * 3.14159) : rpm) / rpm_scale, 0, 1)",
+         "elements": [
+          {
+           "type": "path",
+           "d": "M689 6 L699 6 L697 84 L691 84 Z",
+           "fill": "#40ff9b21"
+          },
+          {
+           "type": "path",
+           "d": "M692 8 L696 8 L695.2 80 L692.8 80 Z",
+           "fill": "#ffffff"
+          }
+         ]
+        }
+       ],
+       "translate": [
+        28,
+        0
+       ]
+      },
+      {
+       "type": "group",
+       "id": "right-info",
+       "opacity": "clamp((time - 0.2) / 0.8, 0, 1)",
+       "elements": [
+        {
+         "type": "text",
+         "rect": [
+          824,
+          178,
+          200,
+          20
+         ],
+         "size": 12,
+         "color": "#c4ae92",
+         "visible": "has_tcs_eb_p",
+         "text": "TCS {tcs_level} · EB {eb_level} · P {p_level}"
+        },
+        {
+         "type": "text",
+         "rect": [
+          824,
+          200,
+          180,
+          26
+         ],
+         "size": 17,
+         "weight": 700,
+         "color": "#ff9b21",
+         "text": "{ride_mode_text != '' ? ride_mode_text : eco_sport == 1 ? 'SPORT' : 'ECO'}"
+        },
+        {
+         "type": "path",
+         "d": "M824 232 L914 232",
+         "stroke": {
+          "color": "#88ff9b21",
+          "width": 2
+         }
+        },
+        {
+         "type": "text",
+         "id": "gear",
+         "rect": [
+          824,
+          236,
+          190,
+          92
+         ],
+         "text": "{fixed(rpm / 1000, 1)}",
+         "size": 80,
+         "weight": 700,
+         "color": "rpm >= (rpm_scale - 1500) ? (sin(time * 16) > 0 ? '#ff3b30' : '#ffffff') : '#ffffff'",
+         "stretch": 80
+        },
+        {
+         "type": "text",
+         "rect": [
+          824,
+          324,
+          185,
+          24
+         ],
+         "text": "x1000 r/min",
+         "size": 17,
+         "color": "#c4ae92"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "d": "M34 15 L18 0 L18 9 L0 9 L0 21 L18 21 L18 30 Z",
+       "rect": [
+        966,
+        14,
+        34,
+        30
+       ],
+       "viewBox": [
+        0,
+        0,
+        34,
+        30
+       ],
+       "fill": "turn_right ? '#3ee08a' : '#1fffffff'"
+      },
+      {
+       "type": "group",
+       "id": "heat",
+       "elements": [
+        {
+         "type": "path",
+         "d": "M226.1 496.2 L237.1 496.3 L237.2 494.4 L236.6 489.3 L235.4 488.2 L235.4 487.0 L236.8 484.1 L237.2 482.0 L238.2 481.7 L239.1 483.4 L239.3 484.5 L239.8 484.9 L240.0 486.1 L240.5 486.6 L240.4 488.0 L239.4 488.4 L239.1 489.3 L239.2 491.4 L239.6 492.0 L239.9 494.2 L241.0 495.4 L241.1 496.3 L241.0 496.8 L239.1 497.0 L239.2 497.7 L239.7 498.1 L239.7 500.1 L238.8 502.6 L237.6 504.8 L237.6 505.5 L239.7 505.5 L240.6 504.4 L242.2 500.3 L242.0 496.7 L242.9 496.1 L265.0 496.2 L265.6 496.1 L266.7 494.8 L268.5 494.7 L269.5 495.5 L269.6 497.7 L269.3 512.4 L268.5 513.8 L267.5 514.6 L266.4 514.7 L265.0 512.9 L263.6 512.4 L250.7 512.7 L227.0 512.3 L226.1 513.1 L225.6 516.1 L224.5 518.2 L220.1 518.3 L220.1 491.5 L220.3 491.0 L224.8 491.1 L225.3 491.6 Z",
+         "fill": "#ffffff",
+         "visible": "grip_heat == 1"
+        },
+        {
+         "type": "path",
+         "d": "M226.1 496.2 L237.1 496.3 L237.2 494.4 L236.6 489.3 L235.4 488.2 L235.4 487.0 L236.8 484.1 L237.2 482.0 L238.2 481.7 L239.1 483.4 L239.3 484.5 L239.8 484.9 L240.0 486.1 L240.5 486.6 L240.4 488.0 L239.4 488.4 L239.1 489.3 L239.2 491.4 L239.6 492.0 L239.9 494.2 L241.0 495.4 L241.1 496.3 L241.0 496.8 L239.1 497.0 L239.2 497.7 L239.7 498.1 L239.7 500.1 L238.8 502.6 L237.6 504.8 L237.6 505.5 L239.7 505.5 L240.6 504.4 L242.2 500.3 L242.0 496.7 L242.9 496.1 L243.8 496.3 L243.9 494.4 L243.2 489.3 L242.1 488.2 L242.0 487.0 L243.5 484.1 L243.9 482.0 L244.9 481.7 L245.8 483.4 L246.0 484.5 L246.5 484.9 L246.6 486.1 L247.1 486.6 L247.1 488.0 L246.1 488.4 L245.7 489.3 L245.8 491.4 L246.3 492.0 L246.6 494.2 L247.6 495.4 L247.7 496.3 L247.6 496.8 L245.8 497.0 L245.8 497.7 L246.3 498.1 L246.4 500.1 L245.5 502.6 L244.2 504.8 L244.3 505.5 L246.4 505.5 L247.3 504.4 L248.9 500.3 L248.6 496.7 L249.6 496.1 L265.0 496.2 L265.6 496.1 L266.7 494.8 L268.5 494.7 L269.5 495.5 L269.6 497.7 L269.3 512.4 L268.5 513.8 L267.5 514.6 L266.4 514.7 L265.0 512.9 L263.6 512.4 L250.7 512.7 L227.0 512.3 L226.1 513.1 L225.6 516.1 L224.5 518.2 L220.1 518.3 L220.1 491.5 L220.3 491.0 L224.8 491.1 L225.3 491.6 Z",
+         "fill": "#ffffff",
+         "visible": "grip_heat == 2"
+        },
+        {
+         "type": "path",
+         "d": "M226.1 496.2 L237.1 496.3 L237.2 494.4 L236.6 489.3 L235.4 488.2 L235.4 487.0 L236.8 484.1 L237.2 482.0 L238.2 481.7 L239.1 483.4 L239.3 484.5 L239.8 484.9 L240.0 486.1 L240.5 486.6 L240.4 488.0 L239.4 488.4 L239.1 489.3 L239.2 491.4 L239.6 492.0 L239.9 494.2 L241.0 495.4 L241.1 496.3 L241.0 496.8 L239.1 497.0 L239.2 497.7 L239.7 498.1 L239.7 500.1 L238.8 502.6 L237.6 504.8 L237.6 505.5 L239.7 505.5 L240.6 504.4 L242.2 500.3 L242.0 496.7 L242.9 496.1 L243.8 496.3 L243.9 494.4 L243.2 489.3 L242.1 488.2 L242.0 487.0 L243.5 484.1 L243.9 482.0 L244.9 481.7 L245.8 483.4 L246.0 484.5 L246.5 484.9 L246.6 486.1 L247.1 486.6 L247.1 488.0 L246.1 488.4 L245.7 489.3 L245.8 491.4 L246.3 492.0 L246.6 494.2 L247.6 495.4 L247.7 496.3 L247.6 496.8 L245.8 497.0 L245.8 497.7 L246.3 498.1 L246.4 500.1 L245.5 502.6 L244.2 504.8 L244.3 505.5 L246.4 505.5 L247.3 504.4 L248.9 500.3 L248.6 496.7 L249.6 496.1 L250.1 496.3 L250.2 494.4 L249.6 489.3 L248.4 488.2 L248.4 487.0 L249.8 484.1 L250.2 482.0 L251.2 481.7 L252.1 483.4 L252.3 484.5 L252.8 484.9 L253.0 486.1 L253.5 486.6 L253.4 488.0 L252.4 488.4 L252.0 489.3 L252.1 491.4 L252.6 492.0 L252.9 494.2 L254.0 495.4 L254.1 496.3 L254.0 496.8 L252.1 497.0 L252.1 497.7 L252.6 498.1 L252.7 500.1 L251.8 502.6 L250.6 504.8 L250.6 505.5 L252.7 505.5 L253.6 504.4 L255.2 500.3 L255.0 496.7 L255.9 496.1 L265.0 496.2 L265.6 496.1 L266.7 494.8 L268.5 494.7 L269.5 495.5 L269.6 497.7 L269.3 512.4 L268.5 513.8 L267.5 514.6 L266.4 514.7 L265.0 512.9 L263.6 512.4 L250.7 512.7 L227.0 512.3 L226.1 513.1 L225.6 516.1 L224.5 518.2 L220.1 518.3 L220.1 491.5 L220.3 491.0 L224.8 491.1 L225.3 491.6 Z",
+         "fill": "#ffffff",
+         "visible": "grip_heat == 3"
+        },
+        {
+         "type": "path",
+         "d": [
+          "M665.6 499.2 L674.4 499.3 L673.6 496.1 L673.1 496.0 L673.0 492.4 L672.6 491.7 L671.9 491.5 L671.5 490.3 L673.2 486.2 L673.9 485.4 L674.4 485.5 L675.2 487.8 L675.7 488.1 L675.8 489.2 L676.4 489.9 L676.0 491.5 L675.3 491.8 L675.2 492.5 L675.9 495.4 L677.7 499.0 L677.1 499.4 L677.1 500.2 L677.4 500.4 L675.6 500.6 L675.0 504.7 L674.3 506.6 L673.8 506.9 L673.4 508.4 L676.0 508.0 L678.0 502.5 L678.1 499.6 L680.0 499.3 L694.0 499.1 L696.8 495.0 L700.1 488.2 L700.9 487.5 L708.0 487.2 L708.9 487.4 L709.0 487.8 L709.5 488.0 L709.1 490.2 L707.8 493.0 L706.5 494.6 L701.6 504.9 L696.9 513.0 L696.1 513.1 L696.0 513.8 L681.1 513.7 L670.4 513.5 L669.2 512.8 L668.2 511.4 L666.8 508.9 L665.5 505.7 L664.5 503.2 L664.2 501.0 L664.6 499.8 Z",
+          "M704.5 503.7 L712.9 503.5 L713.0 505.5 L706.4 505.6 L706.5 507.9 L712.5 507.8 L712.6 509.7 L706.5 509.8 L706.6 514.5 L704.7 514.6 Z"
+         ],
+         "fill": "#ffffff",
+         "visible": "has_seat_heat && seat_heat == 1"
+        },
+        {
+         "type": "path",
+         "d": [
+          "M665.6 499.2 L674.4 499.3 L673.6 496.1 L673.1 496.0 L673.0 492.4 L672.6 491.7 L671.9 491.5 L671.5 490.3 L673.2 486.2 L673.9 485.4 L674.4 485.5 L675.2 487.8 L675.7 488.1 L675.8 489.2 L676.4 489.9 L676.0 491.5 L675.3 491.8 L675.2 492.5 L675.9 495.4 L677.7 499.0 L677.1 499.4 L677.1 500.2 L677.4 500.4 L675.6 500.6 L675.0 504.7 L674.3 506.6 L673.8 506.9 L673.4 508.4 L676.0 508.0 L678.0 502.5 L678.1 499.6 L680.0 499.3 L680.0 499.3 L679.2 496.1 L678.7 496.0 L678.7 492.4 L678.2 491.7 L677.5 491.5 L677.1 490.3 L678.8 486.2 L679.5 485.4 L680.0 485.5 L680.9 487.8 L681.3 488.1 L681.4 489.2 L682.0 489.9 L681.6 491.5 L680.9 491.8 L680.9 492.5 L681.5 495.4 L683.3 499.0 L682.7 499.4 L682.7 500.2 L683.0 500.4 L681.2 500.6 L680.6 504.7 L679.9 506.6 L679.4 506.9 L679.0 508.4 L681.6 508.0 L683.6 502.5 L683.7 499.6 L685.6 499.3 L694.0 499.1 L696.8 495.0 L700.1 488.2 L700.9 487.5 L708.0 487.2 L708.9 487.4 L709.0 487.8 L709.5 488.0 L709.1 490.2 L707.8 493.0 L706.5 494.6 L701.6 504.9 L696.9 513.0 L696.1 513.1 L696.0 513.8 L681.1 513.7 L670.4 513.5 L669.2 512.8 L668.2 511.4 L666.8 508.9 L665.5 505.7 L664.5 503.2 L664.2 501.0 L664.6 499.8 Z",
+          "M704.5 503.7 L712.9 503.5 L713.0 505.5 L706.4 505.6 L706.5 507.9 L712.5 507.8 L712.6 509.7 L706.5 509.8 L706.6 514.5 L704.7 514.6 Z"
+         ],
+         "fill": "#ffffff",
+         "visible": "has_seat_heat && seat_heat == 2"
+        },
+        {
+         "type": "path",
+         "d": [
+          "M665.6 499.2 L674.4 499.3 L673.6 496.1 L673.1 496.0 L673.0 492.4 L672.6 491.7 L671.9 491.5 L671.5 490.3 L673.2 486.2 L673.9 485.4 L674.4 485.5 L675.2 487.8 L675.7 488.1 L675.8 489.2 L676.4 489.9 L676.0 491.5 L675.3 491.8 L675.2 492.5 L675.9 495.4 L677.7 499.0 L677.1 499.4 L677.1 500.2 L677.4 500.4 L675.6 500.6 L675.0 504.7 L674.3 506.6 L673.8 506.9 L673.4 508.4 L676.0 508.0 L678.0 502.5 L678.1 499.6 L680.0 499.3 L680.0 499.3 L679.2 496.1 L678.7 496.0 L678.7 492.4 L678.2 491.7 L677.5 491.5 L677.1 490.3 L678.8 486.2 L679.5 485.4 L680.0 485.5 L680.9 487.8 L681.3 488.1 L681.4 489.2 L682.0 489.9 L681.6 491.5 L680.9 491.8 L680.9 492.5 L681.5 495.4 L683.3 499.0 L682.7 499.4 L682.7 500.2 L683.0 500.4 L681.2 500.6 L680.6 504.7 L679.9 506.6 L679.4 506.9 L679.0 508.4 L681.6 508.0 L683.6 502.5 L683.7 499.6 L685.6 499.3 L685.6 499.3 L684.8 496.1 L684.3 496.0 L684.3 492.4 L683.8 491.7 L683.1 491.5 L682.7 490.3 L684.4 486.2 L685.1 485.4 L685.6 485.5 L686.5 487.8 L686.9 488.1 L687.0 489.2 L687.6 489.9 L687.2 491.5 L686.5 491.8 L686.5 492.5 L687.1 495.4 L688.9 499.0 L688.3 499.4 L688.3 500.2 L688.6 500.4 L686.8 500.6 L686.2 504.7 L685.5 506.6 L685.0 506.9 L684.7 508.4 L687.2 508.0 L689.2 502.5 L689.3 499.6 L691.2 499.3 L694.0 499.1 L696.8 495.0 L700.1 488.2 L700.9 487.5 L708.0 487.2 L708.9 487.4 L709.0 487.8 L709.5 488.0 L709.1 490.2 L707.8 493.0 L706.5 494.6 L701.6 504.9 L696.9 513.0 L696.1 513.1 L696.0 513.8 L681.1 513.7 L670.4 513.5 L669.2 512.8 L668.2 511.4 L666.8 508.9 L665.5 505.7 L664.5 503.2 L664.2 501.0 L664.6 499.8 Z",
+          "M704.5 503.7 L712.9 503.5 L713.0 505.5 L706.4 505.6 L706.5 507.9 L712.5 507.8 L712.6 509.7 L706.5 509.8 L706.6 514.5 L704.7 514.6 Z"
+         ],
+         "fill": "#ffffff",
+         "visible": "has_seat_heat && seat_heat == 3"
+        },
+        {
+         "type": "path",
+         "d": [
+          "M752.2 499.2 L761.0 499.3 L760.3 496.1 L759.8 496.0 L759.7 492.4 L759.2 491.7 L758.6 491.5 L758.1 490.3 L759.8 486.2 L760.5 485.4 L761.0 485.5 L761.9 487.8 L762.4 488.1 L762.5 489.2 L763.1 489.9 L762.7 491.5 L762.0 491.8 L761.9 492.5 L762.5 495.4 L764.4 499.0 L763.7 499.4 L763.7 500.2 L764.1 500.4 L762.2 500.6 L761.7 504.7 L761.0 506.6 L760.5 506.9 L760.1 508.4 L762.6 508.0 L764.7 502.5 L764.8 499.6 L766.6 499.3 L780.7 499.1 L783.5 495.0 L786.8 488.2 L787.6 487.5 L794.6 487.2 L795.5 487.4 L795.6 487.8 L796.1 488.0 L795.7 490.2 L794.4 493.0 L793.2 494.6 L788.3 504.9 L783.5 513.0 L782.8 513.1 L782.7 513.8 L767.7 513.7 L757.0 513.5 L755.9 512.8 L754.8 511.4 L753.4 508.9 L752.1 505.7 L751.2 503.2 L750.9 501.0 L751.2 499.8 Z",
+          "M791.3 503.7 L800.3 503.5 L800.4 509.1 L793.0 509.2 L793.1 514.6 L791.5 514.6 Z M792.9 505.6 L798.8 505.4 L798.8 507.2 L792.9 507.3 Z M798.9 510.1 L800.4 510.1 L800.5 514.4 L798.9 514.5 Z"
+         ],
+         "fill": "#ffffff",
+         "visible": "seat_r_heat == 1"
+        },
+        {
+         "type": "path",
+         "d": [
+          "M752.2 499.2 L761.0 499.3 L760.3 496.1 L759.8 496.0 L759.7 492.4 L759.2 491.7 L758.6 491.5 L758.1 490.3 L759.8 486.2 L760.5 485.4 L761.0 485.5 L761.9 487.8 L762.4 488.1 L762.5 489.2 L763.1 489.9 L762.7 491.5 L762.0 491.8 L761.9 492.5 L762.5 495.4 L764.4 499.0 L763.7 499.4 L763.7 500.2 L764.1 500.4 L762.2 500.6 L761.7 504.7 L761.0 506.6 L760.5 506.9 L760.1 508.4 L762.6 508.0 L764.7 502.5 L764.8 499.6 L766.6 499.3 L766.6 499.3 L765.9 496.1 L765.4 496.0 L765.3 492.4 L764.8 491.7 L764.2 491.5 L763.7 490.3 L765.4 486.2 L766.2 485.4 L766.6 485.5 L767.5 487.8 L768.0 488.1 L768.1 489.2 L768.7 489.9 L768.3 491.5 L767.6 491.8 L767.5 492.5 L768.1 495.4 L770.0 499.0 L769.3 499.4 L769.3 500.2 L769.7 500.4 L767.9 500.6 L767.3 504.7 L766.6 506.6 L766.1 506.9 L765.7 508.4 L768.2 508.0 L770.3 502.5 L770.4 499.6 L772.3 499.3 L780.7 499.1 L783.5 495.0 L786.8 488.2 L787.6 487.5 L794.6 487.2 L795.5 487.4 L795.6 487.8 L796.1 488.0 L795.7 490.2 L794.4 493.0 L793.2 494.6 L788.3 504.9 L783.5 513.0 L782.8 513.1 L782.7 513.8 L767.7 513.7 L757.0 513.5 L755.9 512.8 L754.8 511.4 L753.4 508.9 L752.1 505.7 L751.2 503.2 L750.9 501.0 L751.2 499.8 Z",
+          "M791.3 503.7 L800.3 503.5 L800.4 509.1 L793.0 509.2 L793.1 514.6 L791.5 514.6 Z M792.9 505.6 L798.8 505.4 L798.8 507.2 L792.9 507.3 Z M798.9 510.1 L800.4 510.1 L800.5 514.4 L798.9 514.5 Z"
+         ],
+         "fill": "#ffffff",
+         "visible": "seat_r_heat == 2"
+        },
+        {
+         "type": "path",
+         "d": [
+          "M752.2 499.2 L761.0 499.3 L760.3 496.1 L759.8 496.0 L759.7 492.4 L759.2 491.7 L758.6 491.5 L758.1 490.3 L759.8 486.2 L760.5 485.4 L761.0 485.5 L761.9 487.8 L762.4 488.1 L762.5 489.2 L763.1 489.9 L762.7 491.5 L762.0 491.8 L761.9 492.5 L762.5 495.4 L764.4 499.0 L763.7 499.4 L763.7 500.2 L764.1 500.4 L762.2 500.6 L761.7 504.7 L761.0 506.6 L760.5 506.9 L760.1 508.4 L762.6 508.0 L764.7 502.5 L764.8 499.6 L766.6 499.3 L766.6 499.3 L765.9 496.1 L765.4 496.0 L765.3 492.4 L764.8 491.7 L764.2 491.5 L763.7 490.3 L765.4 486.2 L766.2 485.4 L766.6 485.5 L767.5 487.8 L768.0 488.1 L768.1 489.2 L768.7 489.9 L768.3 491.5 L767.6 491.8 L767.5 492.5 L768.1 495.4 L770.0 499.0 L769.3 499.4 L769.3 500.2 L769.7 500.4 L767.9 500.6 L767.3 504.7 L766.6 506.6 L766.1 506.9 L765.7 508.4 L768.2 508.0 L770.3 502.5 L770.4 499.6 L772.3 499.3 L772.3 499.3 L771.5 496.1 L771.0 496.0 L770.9 492.4 L770.4 491.7 L769.8 491.5 L769.3 490.3 L771.0 486.2 L771.8 485.4 L772.3 485.5 L773.1 487.8 L773.6 488.1 L773.7 489.2 L774.3 489.9 L773.9 491.5 L773.2 491.8 L773.1 492.5 L773.7 495.4 L775.6 499.0 L775.0 499.4 L775.0 500.2 L775.3 500.4 L773.5 500.6 L772.9 504.7 L772.2 506.6 L771.7 506.9 L771.3 508.4 L773.9 508.0 L775.9 502.5 L776.0 499.6 L777.9 499.3 L780.7 499.1 L783.5 495.0 L786.8 488.2 L787.6 487.5 L794.6 487.2 L795.5 487.4 L795.6 487.8 L796.1 488.0 L795.7 490.2 L794.4 493.0 L793.2 494.6 L788.3 504.9 L783.5 513.0 L782.8 513.1 L782.7 513.8 L767.7 513.7 L757.0 513.5 L755.9 512.8 L754.8 511.4 L753.4 508.9 L752.1 505.7 L751.2 503.2 L750.9 501.0 L751.2 499.8 Z",
+          "M791.3 503.7 L800.3 503.5 L800.4 509.1 L793.0 509.2 L793.1 514.6 L791.5 514.6 Z M792.9 505.6 L798.8 505.4 L798.8 507.2 L792.9 507.3 Z M798.9 510.1 L800.4 510.1 L800.5 514.4 L798.9 514.5 Z"
+         ],
+         "fill": "#ffffff",
+         "visible": "seat_r_heat == 3"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "d": [
+        "M694 532 L1000 532"
+       ],
+       "stroke": {
+        "color": "#66ff9b21",
+        "width": 1.5
+       }
+      },
+      {
+       "type": "group",
+       "id": "bottom-right",
+       "opacity": "clamp((time - 0.2) / 0.8, 0, 1)",
+       "elements": [
+        {
+         "type": "text",
+         "rect": [
+          880,
+          546,
+          120,
+          34
+         ],
+         "align": "right",
+         "size": 24,
+         "weight": 600,
+         "text": "{fixed(volt, 1)} V",
+         "color": "volt < 11.8 ? '#ff3b30' : '#ffffff'"
+        },
+        {
+         "type": "text",
+         "rect": [
+          690,
+          546,
+          180,
+          34
+         ],
+         "align": "right",
+         "size": 24,
+         "weight": 600,
+         "spans": [
+          {
+           "text": "TRIP ",
+           "size": 15,
+           "weight": 500,
+           "color": "#c4ae92"
+          },
+          {
+           "text": "{fixed(trip, 1)} {dist_unit}",
+           "color": "'#ffffff'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+    {"type": "bluetooth", "id": "bt", "rect": [1118.6, 18.0, 28.8, 36.0], "comment": "Bluetooth mark: shown only while connected (bt_connected). Put it where it fits this layout; without this element the launcher draws a fallback badge at the top right."}
+  ],
+ "size": [
+  1280,
+  720
+ ]
+}

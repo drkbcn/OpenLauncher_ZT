@@ -1,0 +1,33 @@
+name: Submit a skin
+description: Send us a skin without using git
+title: "Skin: "
+labels: ["skin"]
+body:
+  - type: input
+    id: name
+    attributes: {label: Skin name}
+    validations: {required: true}
+  - type: input
+    id: license
+    attributes:
+      label: License for others
+      description: For example CC-BY-4.0, CC-BY-NC-4.0, MIT. You keep the authorship.
+    validations: {required: true}
+  - type: textarea
+    id: about
+    attributes:
+      label: Description, which models it is for, and credits for fonts or images
+    validations: {required: true}
+  - type: textarea
+    id: file
+    attributes:
+      label: The .zskin file and a screenshot
+      description: Drag both files here.
+    validations: {required: true}
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Confirmation
+      options:
+        - label: It is my own work, or I may share everything in it, and it has no logos or brand imitations.
+          required: true

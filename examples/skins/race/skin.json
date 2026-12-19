@@ -1,0 +1,1441 @@
+{
+ "format": 1,
+ "id": "race",
+ "name": "Race",
+ "author": "OpenLauncher",
+ "version": "2.0",
+ "description": "Track dash: shift lights, lap timer (flash the high beam 3 times) with last/best/delta, tyres, and the session (top speed, 0-100) when not timing. Chequered-flag intro.",
+ "fonts": [
+  "fonts/SairaSemiCondensed-SemiBold.ttf",
+  "fonts/SairaSemiCondensed-Bold.ttf",
+  "fonts/SairaSemiCondensed-ExtraBold.ttf"
+ ],
+ "vars": {
+  "rpm_shift": 1000,
+  "rpm_red": 10000
+ },
+ "defaults": {
+  "font": "Saira SemiCondensed",
+  "size": 18,
+  "weight": 600,
+  "color": "#eef5f7"
+ },
+ "background": {
+  "color": "#05090c",
+  "image": "img/face.png"
+ },
+ "elements": [
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    270,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_green.png",
+   "rect": [
+    260,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.0833 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    260,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    314,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_green.png",
+   "rect": [
+    304,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.1667 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    304,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    358,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_green.png",
+   "rect": [
+    348,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.2500 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    348,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    402,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_green.png",
+   "rect": [
+    392,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.3333 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    392,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    446,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_green.png",
+   "rect": [
+    436,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.4167 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    436,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    490,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_amber.png",
+   "rect": [
+    480,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.5000 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    480,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    534,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_amber.png",
+   "rect": [
+    524,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.5833 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    524,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    578,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_amber.png",
+   "rect": [
+    568,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.6667 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    568,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    622,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_red.png",
+   "rect": [
+    612,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.7500 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    612,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    666,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_red.png",
+   "rect": [
+    656,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.8333 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    656,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    710,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_red.png",
+   "rect": [
+    700,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 0.9167 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    700,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "image",
+   "src": "img/led_off.png",
+   "rect": [
+    754,
+    46,
+    32,
+    32
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/led_red.png",
+   "rect": [
+    744,
+    36,
+    52,
+    52
+   ],
+   "visible": "(time < 1.0 ? 0 : time < 1.0 + 1.3 ? rpm_red * sin(clamp((time - 1.0) / 1.3, 0, 1) * 3.14159) : rpm) >= rpm_shift + (rpm_red - rpm_shift) * 1.0000 && !(rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0)"
+  },
+  {
+   "type": "image",
+   "src": "img/led_blue.png",
+   "rect": [
+    744,
+    36,
+    52,
+    52
+   ],
+   "visible": "rpm >= rpm_red && time > 2.3 && sin(time * 25) > 0"
+  },
+  {
+   "type": "text",
+   "rect": [
+    78,
+    128,
+    260,
+    31
+   ],
+   "text": "GEAR",
+   "size": 19,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    160,
+    130,
+    160,
+    28
+   ],
+   "text": "{ride_mode_text != '' ? ride_mode_text : ''}",
+   "size": 17,
+   "weight": 600,
+   "align": "right",
+   "color": "#52baff",
+   "spacing": 1
+  },
+  {
+   "type": "text",
+   "rect": [
+    46.0,
+    93,
+    240,
+    344
+   ],
+   "text": "{gear_text}",
+   "size": 218,
+   "weight": 800,
+   "align": "center",
+   "color": "neutral ? '#55eaa0' : '#eef5f7'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    80,
+    378,
+    260,
+    29
+   ],
+   "text": "SPEED",
+   "size": 18,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    80,
+    386,
+    120,
+    91
+   ],
+   "text": "{speed}",
+   "size": 57,
+   "weight": 800,
+   "align": "left",
+   "color": "#eef5f7"
+  },
+  {
+   "type": "text",
+   "rect": [
+    202,
+    425,
+    90,
+    34
+   ],
+   "text": "{speed_unit}",
+   "size": 21,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad"
+  },
+  {
+   "type": "text",
+   "rect": [
+    365,
+    128,
+    300,
+    31
+   ],
+   "text": "{!(lap > 0) ? 'LAP TIMER' : lap > 1 && lap_time < 4 ? 'LAP ' + (lap - 1) : 'LAP ' + lap}",
+   "size": 19,
+   "weight": 600,
+   "align": "left",
+   "color": "lap > 1 && lap_time < 4 ? (!(lap_delta > 0) ? '#c08cff' : lap_delta_prev < 0 ? '#55eaa0' : '#ffbc50') : '#91a5ad'",
+   "spacing": 1.5
+  },
+  {
+   "type": "shape",
+   "rect": [
+    365,
+    242,
+    300,
+    3
+   ],
+   "corner": 1.5,
+   "fill": "!(lap_delta > 0) ? '#c08cff' : lap_delta_prev < 0 ? '#55eaa0' : '#ffbc50'",
+   "visible": "lap > 1 && lap_time < 4"
+  },
+  {
+   "type": "text",
+   "rect": [
+    365,
+    151,
+    310,
+    107
+   ],
+   "text": "{!(lap > 0) ? '0:00.00' : lap > 1 && lap_time < 4 ? duration(lap_last, 2) : duration(lap_time, 2)}",
+   "size": 67,
+   "weight": 800,
+   "align": "left",
+   "color": "!(lap > 0) ? '#41535a' : lap > 1 && lap_time < 4 ? (!(lap_delta > 0) ? '#c08cff' : lap_delta_prev < 0 ? '#55eaa0' : '#ffbc50') : '#eef5f7'"
+  },
+  {
+   "type": "group",
+   "visible": "lap > 0",
+   "elements": [
+    {
+     "type": "text",
+     "rect": [
+      365,
+      256,
+      260,
+      29
+     ],
+     "text": "BEST",
+     "size": 18,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "spacing": 1.5
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      277,
+      180,
+      53
+     ],
+     "text": "{duration(lap_best, 2)}",
+     "size": 33,
+     "weight": 700,
+     "align": "left",
+     "color": "#c08cff"
+    },
+    {
+     "type": "text",
+     "rect": [
+      565,
+      257,
+      260,
+      28
+     ],
+     "text": "Δ TO BEST",
+     "size": 17,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "spacing": 1.5
+    },
+    {
+     "type": "text",
+     "rect": [
+      565,
+      273,
+      120,
+      59
+     ],
+     "text": "{lap_delta > 0 ? '+' + fixed(lap_delta, 2) : lap_delta < 0 ? '−' + fixed(abs(lap_delta), 2) : lap_delta == 0 ? '0.00' : '--'}",
+     "size": 37,
+     "weight": 700,
+     "align": "left",
+     "color": "lap_delta < 0 ? '#55eaa0' : lap_delta > 0 ? '#ff6258' : '#eef5f7'"
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      340,
+      260,
+      27
+     ],
+     "text": "LAST LAPS",
+     "size": 16,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "spacing": 1.5
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      357,
+      40,
+      38
+     ],
+     "text": "{lap - 1}",
+     "size": 23,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "visible": "lap > 1"
+    },
+    {
+     "type": "text",
+     "rect": [
+      410,
+      357,
+      140,
+      38
+     ],
+     "text": "{duration(lap_hist_1, 2)}",
+     "size": 23,
+     "weight": 700,
+     "align": "left",
+     "color": "lap_hist_1 == lap_best ? '#c08cff' : '#eef5f7'",
+     "visible": "lap > 1"
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      381,
+      40,
+      38
+     ],
+     "text": "{lap - 2}",
+     "size": 23,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "visible": "lap > 2"
+    },
+    {
+     "type": "text",
+     "rect": [
+      410,
+      381,
+      140,
+      38
+     ],
+     "text": "{duration(lap_hist_2, 2)}",
+     "size": 23,
+     "weight": 700,
+     "align": "left",
+     "color": "lap_hist_2 == lap_best ? '#c08cff' : '#91a5ad'",
+     "visible": "lap > 2"
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      405,
+      40,
+      38
+     ],
+     "text": "{lap - 3}",
+     "size": 23,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "visible": "lap > 3"
+    },
+    {
+     "type": "text",
+     "rect": [
+      410,
+      405,
+      140,
+      38
+     ],
+     "text": "{duration(lap_hist_3, 2)}",
+     "size": 23,
+     "weight": 700,
+     "align": "left",
+     "color": "lap_hist_3 == lap_best ? '#c08cff' : '#91a5ad'",
+     "visible": "lap > 3"
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      429,
+      40,
+      38
+     ],
+     "text": "{lap - 4}",
+     "size": 23,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "visible": "lap > 4"
+    },
+    {
+     "type": "text",
+     "rect": [
+      410,
+      429,
+      140,
+      38
+     ],
+     "text": "{duration(lap_hist_4, 2)}",
+     "size": 23,
+     "weight": 700,
+     "align": "left",
+     "color": "lap_hist_4 == lap_best ? '#c08cff' : '#91a5ad'",
+     "visible": "lap > 4"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "visible": "!(lap > 0)",
+   "elements": [
+    {
+     "type": "text",
+     "rect": [
+      365,
+      256,
+      260,
+      29
+     ],
+     "text": "TOP SPEED",
+     "size": 18,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "spacing": 1.5
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      277,
+      180,
+      53
+     ],
+     "text": "{top_speed} {speed_unit}",
+     "size": 33,
+     "weight": 700,
+     "align": "left",
+     "color": "#eef5f7"
+    },
+    {
+     "type": "text",
+     "rect": [
+      565,
+      257,
+      260,
+      28
+     ],
+     "text": "0–100",
+     "size": 17,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "spacing": 1.5
+    },
+    {
+     "type": "text",
+     "rect": [
+      565,
+      277,
+      120,
+      53
+     ],
+     "text": "{duration(zero100_best, 2)}",
+     "size": 33,
+     "weight": 700,
+     "align": "left",
+     "color": "#eef5f7"
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      338,
+      260,
+      29
+     ],
+     "text": "RIDE TIME",
+     "size": 18,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad",
+     "spacing": 1.5
+    },
+    {
+     "type": "text",
+     "rect": [
+      365,
+      359,
+      180,
+      53
+     ],
+     "text": "{duration(ride_time)}",
+     "size": 33,
+     "weight": 700,
+     "align": "left",
+     "color": "#eef5f7"
+    },
+    {
+     "type": "group",
+     "comment": "icon high_beam",
+     "elements": [
+      {
+       "type": "path",
+       "rect": [
+        365,
+        418,
+        24,
+        24
+       ],
+       "viewBox": [
+        0,
+        0,
+        48,
+        48
+       ],
+       "d": "M 27 10 L 31 10 C 39 10 43 16 43 24 C 43 32 39 38 31 38 L 27 38 Z M 5 13 L 21 13 M 5 20 L 21 20 M 5 27 L 21 27 M 5 34 L 21 34",
+       "stroke": {
+        "color": "#52baff",
+        "width": 3.5,
+        "cap": "round",
+        "join": "round"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "rect": [
+      397,
+      418,
+      330,
+      27
+     ],
+     "text": "Flash the high beam 3 times to start timing",
+     "size": 16,
+     "weight": 600,
+     "align": "left",
+     "color": "#91a5ad"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    128,
+    260,
+    31
+   ],
+   "text": "TYRES",
+   "size": 19,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    896,
+    131,
+    80,
+    27
+   ],
+   "text": "{tpms_enabled ? '' : 'OFF'}",
+   "size": 16,
+   "weight": 600,
+   "align": "right",
+   "color": "#91a5ad",
+   "spacing": 1
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    171,
+    260,
+    27
+   ],
+   "text": "FRONT",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    186,
+    86,
+    61
+   ],
+   "text": "{tpms_front_text}",
+   "size": 38,
+   "weight": 700,
+   "align": "left",
+   "color": "tpms_front_alarm ? '#ffbc50' : '#eef5f7'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    803,
+    211,
+    50,
+    27
+   ],
+   "text": "{pressure_unit}",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad"
+  },
+  {
+   "type": "text",
+   "rect": [
+    833,
+    198,
+    80,
+    45
+   ],
+   "text": "{tpms_front_has_temp ? tpms_front_temp + '°' : '--'}",
+   "size": 28,
+   "weight": 600,
+   "align": "right",
+   "color": "#eef5f7"
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    255,
+    260,
+    27
+   ],
+   "text": "REAR",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    270,
+    86,
+    61
+   ],
+   "text": "{tpms_rear_text}",
+   "size": 38,
+   "weight": 700,
+   "align": "left",
+   "color": "tpms_rear_alarm ? '#ffbc50' : '#eef5f7'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    803,
+    295,
+    50,
+    27
+   ],
+   "text": "{pressure_unit}",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad"
+  },
+  {
+   "type": "text",
+   "rect": [
+    833,
+    282,
+    80,
+    45
+   ],
+   "text": "{tpms_rear_has_temp ? tpms_rear_temp + '°' : '--'}",
+   "size": 28,
+   "weight": 600,
+   "align": "right",
+   "color": "#eef5f7"
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    341,
+    260,
+    27
+   ],
+   "text": "COOLANT",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    715,
+    361,
+    130,
+    56
+   ],
+   "text": "{has_water_temp ? water_temp + '°' : '--'}",
+   "size": 35,
+   "weight": 700,
+   "align": "left",
+   "color": "has_water_temp && water_temp >= 105 ? '#ff6258' : '#eef5f7'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    857,
+    341,
+    260,
+    27
+   ],
+   "text": "RANGE",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "text",
+   "rect": [
+    857,
+    361,
+    70,
+    56
+   ],
+   "text": "{round(range)}",
+   "size": 35,
+   "weight": 700,
+   "align": "left",
+   "color": "#eef5f7"
+  },
+  {
+   "type": "text",
+   "rect": [
+    927,
+    382,
+    50,
+    27
+   ],
+   "text": "{dist_unit}",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad"
+  },
+  {
+   "type": "text",
+   "rect": [
+    47,
+    490,
+    260,
+    27
+   ],
+   "text": "FUEL",
+   "size": 16,
+   "weight": 600,
+   "align": "left",
+   "color": "#91a5ad",
+   "spacing": 1.5
+  },
+  {
+   "type": "bar",
+   "rect": [
+    47,
+    522,
+    186,
+    11
+   ],
+   "min": 0,
+   "max": 8,
+   "value": "fuel_bars",
+   "segments": 8,
+   "gap": 6,
+   "corner": 1.5,
+   "track": "#26363c",
+   "fill": "fuel_bars <= 1 ? (sin(time * 6) > 0 ? '#ff6258' : '#ffbc50') : '#eef5f7'"
+  },
+  {
+   "type": "group",
+   "comment": "icon turn_left",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      292,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 4 24 L 21 9 L 21 17 L 43 17 L 43 31 L 21 31 L 21 39 Z",
+     "fill": "(time > 0.9 && time < 2.1) || turn_left ? '#55eaa0' : '#26363c'"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "comment": "icon high_beam",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      353,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 27 10 L 31 10 C 39 10 43 16 43 24 C 43 32 39 38 31 38 L 27 38 Z M 5 13 L 21 13 M 5 20 L 21 20 M 5 27 L 21 27 M 5 34 L 21 34",
+     "stroke": {
+      "color": "(time > 0.9 && time < 2.1) || high_beam ? '#52baff' : '#26363c'",
+      "width": 3.5,
+      "cap": "round",
+      "join": "round"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "comment": "icon abs",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      414,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 9 13 C 4 19 4 29 9 35 M 39 13 C 44 19 44 29 39 35 M 12 30 L 15 18 L 18 30 M 13 26 L 17 26 M 21 30 L 21 18 L 24 18 C 29 18 29 24 24 24 L 21 24 M 24 24 C 29 24 30 30 24 30 L 21 30 M 35 19 C 29 16 29 22 33 24 C 38 26 37 32 31 29",
+     "stroke": {
+      "color": "(time > 0.9 && time < 2.1) || abs ? '#ffbc50' : '#26363c'",
+      "width": 3.5,
+      "cap": "round",
+      "join": "round"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "comment": "icon engine",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      475,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 12 10 L 29 10 M 20 10 L 20 15 M 8 19 L 12 19 L 16 15 L 30 15 L 34 19 L 39 19 L 39 23 L 43 23 L 43 33 L 37 33 L 34 37 L 16 37 L 12 33 L 8 33 Z M 5 21 L 5 31 M 5 26 L 8 26",
+     "stroke": {
+      "color": "(time > 0.9 && time < 2.1) || engine ? '#ffbc50' : '#26363c'",
+      "width": 3.5,
+      "cap": "round",
+      "join": "round"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "comment": "icon tcs_off",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      536,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 24 5 C 19 5 16 8 16 14 C 16 20 19 24 24 24 C 29 24 32 20 32 14 C 32 8 29 5 24 5 Z M 21 9 L 27 13 M 21 15 L 27 19 M 7 27 C 10 23 13 23 16 27 M 32 27 C 35 23 38 23 41 27 M 9 33 C 5 33 5 41 9 41 C 13 41 13 33 9 33 Z M 18 41 L 18 33 L 23 33 M 18 37 L 22 37 M 28 41 L 28 33 L 33 33 M 28 37 L 32 37",
+     "stroke": {
+      "color": "(time > 0.9 && time < 2.1) || tcs_off ? '#ffbc50' : '#26363c'",
+      "width": 3.5,
+      "cap": "round",
+      "join": "round"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "comment": "icon tpms",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      597,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 11 9 C 5 17 5 31 11 39 L 37 39 C 43 31 43 17 37 9 M 15 34 L 15 39 M 24 34 L 24 39 M 33 34 L 33 39 M 24 14 L 24 25 M 24 30 L 24 30.1",
+     "stroke": {
+      "color": "(time > 0.9 && time < 2.1) || tpms_alarm ? '#ffbc50' : '#26363c'",
+      "width": 3.5,
+      "cap": "round",
+      "join": "round"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "comment": "icon turn_right",
+   "elements": [
+    {
+     "type": "path",
+     "rect": [
+      658,
+      500,
+      34,
+      34
+     ],
+     "viewBox": [
+      0,
+      0,
+      48,
+      48
+     ],
+     "d": "M 44 24 L 27 9 L 27 17 L 5 17 L 5 31 L 27 31 L 27 39 Z",
+     "fill": "(time > 0.9 && time < 2.1) || turn_right ? '#55eaa0' : '#26363c'"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    742.0,
+    502,
+    40,
+    34
+   ],
+   "text": "N",
+   "size": 21,
+   "weight": 700,
+   "align": "center",
+   "color": "(time > 0.9 && time < 2.1) || neutral ? '#55eaa0' : '#26363c'"
+  },
+  {
+   "type": "text",
+   "rect": [
+    836,
+    500,
+    140,
+    52
+   ],
+   "text": "{clock}",
+   "size": 32,
+   "weight": 700,
+   "align": "right",
+   "color": "#eef5f7"
+  },
+  {
+   "type": "group",
+   "id": "intro-stage",
+   "visible": "time < 1.0 + 0.05",
+   "clip": [
+    0,
+    0,
+    "(1060 - 2290 * clamp((time - 0.25) / 0.75, 0, 1) * clamp((time - 0.25) / 0.75, 0, 1) * (3 - 2 * clamp((time - 0.25) / 0.75, 0, 1)))",
+    600
+   ],
+   "elements": [
+    {
+     "type": "shape",
+     "rect": [
+      0,
+      -10,
+      1024,
+      620
+     ],
+     "fill": {
+      "radial": [
+       512,
+       230,
+       700
+      ],
+      "stops": [
+       [
+        0,
+        "#11181d"
+       ],
+       [
+        0.6,
+        "#070b0e"
+       ],
+       [
+        1,
+        "#020304"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "intro-flag",
+   "visible": "time >= 0.25 && time < 1.0 + 0.05",
+   "translate": [
+    "(1060 - 2290 * clamp((time - 0.25) / 0.75, 0, 1) * clamp((time - 0.25) / 0.75, 0, 1) * (3 - 2 * clamp((time - 0.25) / 0.75, 0, 1)))",
+    0
+   ],
+   "elements": [
+    {
+     "type": "effect",
+     "effect": "flag",
+     "rect": [
+      0,
+      -70,
+      1150,
+      740
+     ],
+     "count": 12,
+     "speed": 1.8,
+     "amplitude": 0.2,
+     "colors": [
+      "#eef1f1",
+      "#14191c"
+     ]
+    },
+    {
+     "type": "shape",
+     "rect": [
+      -16,
+      -20,
+      16,
+      640
+     ],
+     "corner": 8,
+     "fill": {
+      "linear": [
+       -16,
+       0,
+       0,
+       0
+      ],
+      "stops": [
+       [
+        0,
+        "#5d6168"
+       ],
+       [
+        0.45,
+        "#f2f4f6"
+       ],
+       [
+        1,
+        "#45494f"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+    {"type": "bluetooth", "id": "bt", "rect": [894, 15, 24, 30], "comment": "Bluetooth mark: shown only while connected (bt_connected). Put it where it fits this layout; without this element the launcher draws a fallback badge at the top right."}
+  ]
+}
