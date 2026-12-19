@@ -1,5 +1,13 @@
 # OpenLauncher for Zontes
 
+[![Latest release](https://img.shields.io/github/v/release/drkbcn/OpenLauncher_ZT?label=release&color=e8731a)](https://github.com/drkbcn/OpenLauncher_ZT/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/drkbcn/OpenLauncher_ZT/total?label=downloads&color=e8731a)](https://github.com/drkbcn/OpenLauncher_ZT/releases)
+[![Skins in the catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdrkbcn.github.io%2FOpenLauncher_ZT%2Findex.json&query=%24.skins.length&label=skins&color=e8731a)](https://drkbcn.github.io/OpenLauncher_ZT/)
+[![Stars](https://img.shields.io/github/stars/drkbcn/OpenLauncher_ZT?style=flat&color=555)](https://github.com/drkbcn/OpenLauncher_ZT/stargazers)
+[![Issues](https://img.shields.io/github/issues/drkbcn/OpenLauncher_ZT?color=555)](https://github.com/drkbcn/OpenLauncher_ZT/issues)
+[![Last commit](https://img.shields.io/github/last-commit/drkbcn/OpenLauncher_ZT?color=555)](https://github.com/drkbcn/OpenLauncher_ZT/commits/main)
+[![Tools license: MIT](https://img.shields.io/badge/tools-MIT-555)](LICENSE-TOOLS)
+
 An alternative instrument cluster interface for Zontes motorcycles with a TFT display, for testing
 and closed-circuit use. It installs on top of the original system and can be removed whenever you like.
 
