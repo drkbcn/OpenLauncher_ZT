@@ -115,7 +115,7 @@ It is our Christmas gift to the Zontes community.
 - `skins/`: skins made by the community, published automatically on the catalog website.
 - `site/`: the catalog website (static, no server). `.github/`: templates and the checks that run on pull requests.
 - `tools/`: `zskin.py` (pack, check and send skins), `build_catalog.py` (checks all skins and builds the catalog) and two icon helpers.
-- [Releases](../../releases): the OpenLauncher binary (`Launcher_dash`).
+- [Releases](../../releases): the OpenLauncher binary (`Launcher`).
 
 The files in `tools/` and `examples/` are MIT licensed (see [LICENSE-TOOLS](LICENSE-TOOLS)): copy them,
 change them and share the skins you make. The OpenLauncher binary is not covered by that license.
