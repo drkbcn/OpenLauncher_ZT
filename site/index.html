@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenLauncher Skins</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=access1">
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="brand"><span class="o">Open</span><span class="l">Launcher</span> <span class="s">Skins</span></div>
-    <p class="lead">Free skins for your Zontes TFT cluster. Pick one, then install it from SmartZT or MotoNaviAP, or send the file to the dash yourself.</p>
+    <p class="lead">Install skins on your Zontes TFT using SmartZT or MotoNaviAP. Only skins marked <strong>PRO required</strong> need an OpenLauncher PRO license.</p>
     <div class="bar">
       <input id="q" type="search" placeholder="Search by name, author or tag" aria-label="Search skins">
+      <select id="access" aria-label="Installation requirements"><option value="">All skins</option><option value="free">Free</option><option value="pro">PRO required</option></select>
       <select id="res" aria-label="Resolution"><option value="">Any resolution</option></select>
       <select id="tag" aria-label="Tag"><option value="">Any tag</option></select>
       <select id="src" aria-label="Source"><option value="">Official and community</option><option value="official">Official</option><option value="community">Community</option></select>
@@ -28,6 +29,6 @@
   <p>Skins are data only: no code runs from a skin. Each skin has its own license, shown on its card. OpenLauncher is unofficial software, provided as is, and is not made or endorsed by Zontes.
   <a href="https://github.com/drkbcn/OpenLauncher_ZT">Make your own skin</a>.</p>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=access1"></script>
 </body>
 </html>
