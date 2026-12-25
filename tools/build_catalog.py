@@ -5,7 +5,7 @@
   build_catalog.py [--out dist]       validate, then write dist/index.json, dist/skins/*.zskin,
                                       dist/previews/*.png and copy site/ into dist/
 
-Skins live in skins/<id>/ (community) and examples/skins/<id>/ (official). Each folder needs a
+Skins live in skins/<id>/ (community), free-skins/<id>/ and examples/skins/<id>/ (official). Each folder needs a
 skin.json (see docs) and a meta.json next to it:
   {"license": "CC-BY-4.0", "tags": ["dark", "sport"]}      # license is required for community skins
 Standard library only; reuses zskin.py for the package rules.
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zskin  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCES = [("official", "examples/skins"), ("community", "skins")]
+SOURCES = [("official", "free-skins"), ("official", "examples/skins"), ("community", "skins")]
 RESERVED = {"default"}          # built into the binary
 MAX_PREVIEW = 1_500_000
 SCHEMA = 1
