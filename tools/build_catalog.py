@@ -5,7 +5,8 @@
   build_catalog.py [--out dist]       validate, then write dist/index.json, dist/skins/*.zskin,
                                       dist/previews/*.png and copy site/ into dist/
 
-Skins live in skins/<id>/ (community), free-skins/<id>/ (official); examples/skins/ are built into the dashboard. Each folder needs a
+Skins live in skins/<id>/ (community) and free-skins/<id>/ (official, signed: they work without PRO).
+examples/skins/ come built into the dashboard, so they are not published. Each published folder needs a
 skin.json (see docs) and a meta.json next to it:
   {"license": "CC-BY-4.0", "tags": ["dark", "sport"]}      # license is required for community skins
 Standard library only; reuses zskin.py for the package rules.
@@ -17,7 +18,7 @@ import zskin  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = [("official", "free-skins"), ("community", "skins")]
-RESERVED = {"default"} | set(os.listdir(os.path.join(ROOT, "examples", "skins")))  # built into the dashboard: not published
+RESERVED = {"default"} | set(os.listdir(os.path.join(ROOT, "examples", "skins")))  # built into the binary
 MAX_PREVIEW = 1_500_000
 SCHEMA = 1
 
@@ -65,6 +66,8 @@ def collect():
             for k in ("author", "version", "description"):
                 if not str(skin.get(k, "")).strip():
                     errs.append(f"{tag}: skin.json needs \"{k}\"")
+            if origin == "official" and "signature.txt" not in files:
+                errs.append(f"{tag}: signature.txt is missing (the dashboard would ask for PRO)")
             prev = files.get("preview.png")
             if prev is None:
                 errs.append(f"{tag}: preview.png is missing")
@@ -96,7 +99,8 @@ def build(entries, out):
         items.append({
             "id": s["id"], "name": s["name"], "author": s["author"], "version": s["version"],
             "description": s["description"], "license": e["license"], "tags": e["tags"],
-            "official": e["origin"] == "official", "size": [w, h], "bytes": len(data),
+            "official": e["origin"] == "official", "free": e["origin"] == "official" and "signature.txt" in e["files"],
+            "size": [w, h], "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
             "download": f"skins/{fname}", "preview": f"previews/{s['id']}.png"})
     with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as f:
