@@ -3,32 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenLauncher Skins</title>
-<link rel="stylesheet" href="style.css?v=access1">
+<title>OpenLauncher skins catalogue</title>
+<meta name="description" content="Download skins for OpenLauncher, the alternative dash for Zontes motorcycles with a TFT screen, or share your own.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="preload" href="saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand"><span class="o">Open</span><span class="l">Launcher</span> <span class="s">Skins</span></div>
-    <p class="lead">Install skins on your Zontes TFT using SmartZT or MotoNaviAP. Only skins marked <strong>PRO required</strong> need an OpenLauncher PRO license.</p>
-    <div class="bar">
-      <input id="q" type="search" placeholder="Search by name, author or tag" aria-label="Search skins">
-      <select id="access" aria-label="Installation requirements"><option value="">All skins</option><option value="free">Free</option><option value="pro">PRO required</option></select>
-      <select id="res" aria-label="Resolution"><option value="">Any resolution</option></select>
-      <select id="tag" aria-label="Tag"><option value="">Any tag</option></select>
-      <select id="src" aria-label="Source"><option value="">Official and community</option><option value="official">Official</option><option value="community">Community</option></select>
-    </div>
-  </div>
+<header class="wrap">
+  <a class="logo" href="./"><span>Open</span>Launcher</a>
+  <nav aria-label="Main"><a href="#all">All skins</a><a href="#share">Share yours</a><a href="https://github.com/drkbcn/OpenLauncher_ZT">GitHub</a></nav>
 </header>
-<main class="wrap">
-  <p id="count" class="count" aria-live="polite"></p>
-  <div id="grid" class="grid"></div>
-  <p id="empty" class="empty" hidden>No skins match your search.</p>
+<main>
+  <section class="stage wrap" id="stage">
+    <h1>New clothes for your dash</h1>
+    <div class="fitting" id="fitting">
+      <div class="glass"><img id="shot" width="1280" height="720" alt=""><div id="slats" aria-hidden="true"></div></div>
+      <div id="info" aria-live="polite"><p>Loading the catalogue…</p></div>
+    </div>
+  </section>
+
+  <dialog id="sheet" aria-label="Skin">
+    <div class="wrap">
+      <div class="steer"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="close">Close</button></div>
+      <div id="slot"></div>
+    </div>
+  </dialog>
+
+  <section class="wrap" id="all">
+    <h2>Try them on</h2>
+    <div class="tools" id="tools">
+      <input id="q" type="search" placeholder="Search by name, author or tag" aria-label="Search skins">
+      <select id="access" aria-label="Licence needed"><option value="">Free and PRO</option></select>
+      <select id="src" aria-label="Made by"><option value="">Official and community</option></select>
+      <select id="res" aria-label="Screen size"><option value="">Any screen size</option></select>
+      <select id="tag" aria-label="Tag"><option value="">Any tag</option></select>
+      <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="name">By name</option></select>
+    </div>
+    <p id="count" aria-live="polite" hidden></p>
+    <div id="grid"></div>
+    <button type="button" class="btn" id="more" hidden>Show more skins</button>
+  </section>
+
+  <section class="install">
+    <div class="wrap">
+      <h2>From here to your bike</h2>
+      <ol>
+        <li><b>Download the skin</b>You get one small file ending in .zskin. It contains pictures, fonts and a description of the screen, and no program.</li>
+        <li><b>Send it from your phone</b>With the bike stationary, use <a href="https://github.com/drkbcn/SmartZT/releases/latest">SmartZT</a> or <a href="https://github.com/sashop2001/MotoNaviAP-ZT/releases/latest">MotoNaviAP</a>, with OpenLauncher running on the dash.</li>
+        <li><b>Choose it on the dash</b>It joins the nine built-in skins in the menu, and you change between them from the handlebar.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap share" id="share">
+    <h2>Made one yourself? Put it on this shelf.</h2>
+    <div>
+      <p>You choose the licence and you stay the author. Start from an example, change the pictures, colours and positions, and send it to us. We look at every skin by hand before it goes up.</p>
+      <p class="go"><a class="btn" href="https://github.com/drkbcn/OpenLauncher_ZT/issues/new?template=submit-skin.yml">Submit a skin</a>
+      <a href="https://github.com/drkbcn/OpenLauncher_ZT/blob/main/docs/OpenLauncher_Skins_Guide.pdf">Skins guide (PDF)</a>
+      <a href="https://github.com/drkbcn/OpenLauncher_ZT/tree/main/examples/skins">Example skins</a>
+      <a href="https://github.com/drkbcn/OpenLauncher_ZT/blob/main/CONTRIBUTING.md">Rules</a></p>
+    </div>
+  </section>
 </main>
-<footer class="wrap">
-  <p>Skins are data only: no code runs from a skin. Each skin has its own license, shown on its card. OpenLauncher is unofficial software, provided as is, and is not made or endorsed by Zontes.
-  <a href="https://github.com/drkbcn/OpenLauncher_ZT">Make your own skin</a>.</p>
-</footer>
-<script src="app.js?v=access1"></script>
+<footer><div class="wrap">
+  <p>For closed circuits, test benches and stationary bikes. OpenLauncher is unofficial software, provided as is, and is not made or endorsed by Zontes. Each skin has its own licence, shown next to it. Pictures are example screens; language and data follow your bike.</p>
+</div></footer>
+<script src="app.js?v=2"></script>
 </body>
 </html>

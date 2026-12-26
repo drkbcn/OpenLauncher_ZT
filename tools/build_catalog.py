@@ -11,7 +11,7 @@ skin.json (see docs) and a meta.json next to it:
   {"license": "CC-BY-4.0", "tags": ["dark", "sport"]}      # license is required for community skins
 Standard library only; reuses zskin.py for the package rules.
 """
-import argparse, hashlib, json, os, shutil, sys
+import argparse, hashlib, json, os, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zskin  # noqa: E402
@@ -82,6 +82,12 @@ def collect():
     return entries, errors
 
 
+def added(folder):
+    """Day the skin entered the catalog (its first commit), or None outside a full git clone."""
+    r = subprocess.run(["git", "log", "--diff-filter=A", "--format=%as", "--", "skin.json"], cwd=folder, capture_output=True, text=True)
+    return r.stdout.split()[-1] if r.returncode == 0 and r.stdout.strip() else None
+
+
 def build(entries, out):
     for sub in ("skins", "previews"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
@@ -100,7 +106,7 @@ def build(entries, out):
             "id": s["id"], "name": s["name"], "author": s["author"], "version": s["version"],
             "description": s["description"], "license": e["license"], "tags": e["tags"],
             "official": e["origin"] == "official", "free": e["origin"] == "official" and "signature.txt" in e["files"],
-            "size": [w, h], "bytes": len(data),
+            "size": [w, h], "bytes": len(data), "added": added(e["folder"]),
             "sha256": hashlib.sha256(data).hexdigest(),
             "download": f"skins/{fname}", "preview": f"previews/{s['id']}.png"})
     with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as f:
