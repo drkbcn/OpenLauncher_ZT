@@ -33,6 +33,7 @@ It was made for two things:
 
 - **Skins**: the whole look of the cluster is swappable. Several come built in, and you change them from
   the dash with the handlebar controls, or from your phone.
+- **A skin editor** for Windows and Linux: draw your own cluster on screen and send it to the bike. See [Skin editor](#skin-editor).
 - **Nine languages**, the same ones as the factory program, picked automatically from what the bike
   sends or set by hand in the settings.
 - **Its own settings**: units, pressure, speed range and rev range.
@@ -91,6 +92,44 @@ Start from one of the [example skins](examples/skins) (copy the folder and chang
 [icon set](examples/icons) if you need warning lamps. Everything is explained step by step in the [skins guide (PDF)](docs/OpenLauncher_Skins_Guide.pdf).
 If you make one you're proud of, tell us and we'll show it here.
 
+### Skin editor
+
+Making a skin by hand in a text file works, but there is an easier way: the **OpenLauncher Skin Editor**, a
+program for **Windows** and **Linux** where you build the cluster by dragging lamps, gauges and values onto
+the picture. It draws with the same code as the cluster, so what you see is what the bike will show.
+
+![The skin editor](img/editor-main.png)
+
+- **Start from a photo or a ready layout**, drag lamps, dials and values from the library, and right-click
+  anything to change its size, colours and when it shows.
+- **Layers, rulers, guides and snapping**, with a properties panel (no JSON needed) and undo / redo for everything.
+- **Test values** (cold morning, motorway, every warning, the longest numbers), a demo ride and a live view
+  from the cluster, so you can check the skin before it reaches the bike.
+- **"Check the skin"** warns about hard-to-read texts, things drawn over each other, fixed rev limits that
+  would be wrong on the 368 models, and unused files.
+- **Sends the skin to the cluster** over its Wi-Fi, or saves a single `.zskin` file.
+- **Ten languages**: English, Spanish, French, German, Italian, Portuguese, Turkish, Chinese, Thai and Bulgarian.
+- Dark and light theme.
+
+![Light theme and the library of lamps, gauges and values](img/editor-light.png)
+
+![Start from a ready skin](img/editor-welcome.png)
+
+**Download** it from [Releases](../../releases) (look for *Skin Editor*): a ZIP for Windows 10/11 (64-bit) or an
+AppImage for Linux. Unzip the whole folder before running the `.exe`. Windows may say it protected your PC,
+because the program isn't signed: *More info*, then *Run anyway*. On Linux, make the AppImage executable
+(`chmod +x`) and run it. Both are marked as pre-releases while they are tested on more computers.
+
+#### Use it with an AI assistant
+
+The editor can let an AI assistant (Claude, Cursor and others) make and change your skin while you watch.
+It is **off by default**: switch it on in *Skin > Server for AIs*, and the editor shows the exact line to
+paste into your assistant. It only listens on your own computer and asks for a key, you see every change
+as it happens, and **Ctrl+Z takes it back**. Nothing is installed apart from the editor itself.
+
+The editor hands the assistant everything it needs: the list of elements and data fields, the icons and
+the skin schema, plus tools to check, preview and pack the skin.
+
 ## What "Open" means
 
 Open does **not** mean open source. OpenLauncher is not free software or open source, and we don't
@@ -115,7 +154,7 @@ It is our Christmas gift to the Zontes community.
 - `skins/`: skins made by the community, published automatically on the catalog website.
 - `site/`: the catalog website (static, no server). `.github/`: templates and the checks that run on pull requests.
 - `tools/`: `zskin.py` (pack, check and send skins), `build_catalog.py` (checks all skins and builds the catalog) and two icon helpers.
-- [Releases](../../releases): the OpenLauncher binary (`Launcher`).
+- [Releases](../../releases): the OpenLauncher binary (`Launcher`) and, separately marked as pre-releases, the skin editor (ZIP for Windows, AppImage for Linux).
 
 The files in `tools/` and `examples/` are MIT licensed (see [LICENSE-TOOLS](LICENSE-TOOLS)): copy them,
 change them and share the skins you make. The OpenLauncher binary is not covered by that license.
@@ -124,7 +163,7 @@ change them and share the skins you make. The OpenLauncher binary is not covered
 
 OpenLauncher must only be distributed together with **SmartZT** and **MotoNaviAP**. Please don't bundle
 it with other applications, packages, download sites or third-party "packs", and don't redistribute it
-on your own. If you want to share it, share the link to this repository.
+on your own. If you want to share it, share the link to this repository. The same goes for the skin editor, except that it does not have to travel with SmartZT or MotoNaviAP.
 
 ## Suggestions and bug reports
 
@@ -167,7 +206,7 @@ You should also know that:
 ## License
 
 Copyright © 2026 Manel Alonso and Aleksander Petrov. All rights reserved for the OpenLauncher binary.
-The files in `tools/` and `examples/` are the exception and are MIT licensed ([LICENSE-TOOLS](LICENSE-TOOLS)).
+The skin editor has the same terms as the binary. The files in `tools/` and `examples/` are the exception and are MIT licensed ([LICENSE-TOOLS](LICENSE-TOOLS)).
 
 Permission is granted to download and use OpenLauncher, free of charge, on a motorcycle you own and
 with the applications named above. You may not modify it, decompile it (except where the law expressly
