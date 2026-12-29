@@ -120,6 +120,11 @@ AppImage for Linux. Unzip the whole folder before running the `.exe`. Windows ma
 because the program isn't signed: *More info*, then *Run anyway*. On Linux, make the AppImage executable
 (`chmod +x`) and run it. Both are marked as pre-releases while they are tested on more computers.
 
+The editor keeps itself up to date: once a day it asks GitHub whether there is a new version, shows what is new and, if
+you accept, installs it and opens your skin again. It sends no data about you, your PC or your skins (GitHub sees your
+IP address, as any web page does), and you can switch the check off in the *Help* menu. On Windows, keep it in a folder
+of your own rather than in *Program Files*, or it cannot replace itself.
+
 #### Use it with an AI assistant
 
 The editor can let an AI assistant (Claude, Cursor and others) make and change your skin while you watch.
