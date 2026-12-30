@@ -35,7 +35,9 @@ must be the same as the `id`, and the `id` must not be taken yet (the official s
 5. Check the whole catalog: `python3 tools/build_catalog.py --check`.
 6. Open a pull request. A check runs on it and tells you what to fix.
 
-If you are not comfortable with git, open a "Submit a skin" issue and attach the `.zskin` file.
+If you are not comfortable with git, open a "Submit a skin" issue and attach the skin. GitHub does not
+accept `.zskin` files, so put it inside a `.zip` first (Windows: right click → *Compress to ZIP file*;
+macOS: right click → *Compress*) and attach that `.zip`.
 
 ## Rules
 

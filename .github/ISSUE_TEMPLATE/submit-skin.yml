@@ -21,8 +21,8 @@ body:
   - type: textarea
     id: file
     attributes:
-      label: The .zskin file and a screenshot
-      description: Drag both files here.
+      label: The skin (.zskin inside a .zip) and a screenshot
+      description: GitHub rejects .zskin files. Compress yours to a .zip, then drag the .zip and the screenshot here.
     validations: {required: true}
   - type: checkboxes
     id: own
