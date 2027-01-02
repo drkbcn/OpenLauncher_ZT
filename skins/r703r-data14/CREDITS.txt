@@ -1,0 +1,6 @@
+703R Duo 1.5 | 703 Project | for bench use only.
+Lamp vectors: drkbcn/OpenLauncher_ZT examples/icons (MIT).
+Saira SemiCondensed: the Saira project (SIL OFL 1.1).
+No vehicle control, DVR software, firmware, or launcher is included.
+
+1.5.1 adjusted by OpenLauncher (CC-BY-NC-4.0 changes notice): oil and coolant lamps, low fuel at fuel_bars <= 2, fault code banner, keyless lamp position.
