@@ -1,0 +1,907 @@
+{
+ "format": 1,
+ "id": "mototuristas-optimas",
+ "name": "Mototuristas Optimas - mapa y metal",
+ "author": "Luis (luishidalgo368g)",
+ "version": "1.8.1",
+ "description": "Brake disc and chain sprocket dials over a road-style topographic map in grey blue, amber and lime green. Metal needles, indicators that light the whole side without arrows, ECO/SPORT E/S lamp (Zontes 368 G 2025, no gears) and digital revs in thousands with one decimal. Bottom strip with range, engine temperature, fuel consumption, tyres, voltage and clock. Mototuristas Óptim@s logo made by the author, not registered; use in the catalog authorised. Licence CC BY-NC 4.0.",
+ "size": [
+  1024,
+  600
+ ],
+ "fonts": [
+  "fonts/SairaSemiCondensed-SemiBold.ttf",
+  "fonts/SairaSemiCondensed-Bold.ttf",
+  "fonts/SairaSemiCondensed-ExtraBold.ttf"
+ ],
+ "defaults": {
+  "font": "Saira SemiCondensed",
+  "size": 18,
+  "weight": 600,
+  "color": "#f2f5f8"
+ },
+ "background": {
+  "color": "#10151c",
+  "image": "img/bg.jpg"
+ },
+ "elements": [
+  {
+   "type": "image",
+   "id": "turn-left-off",
+   "src": "img/arrow_left_off.png",
+   "rect": [
+    0,
+    0,
+    84,
+    502
+   ]
+  },
+  {
+   "type": "image",
+   "id": "turn-left-on",
+   "src": "img/arrow_left_on.png",
+   "rect": [
+    0,
+    0,
+    84,
+    502
+   ],
+   "visible": "turn_left"
+  },
+  {
+   "type": "image",
+   "id": "turn-right-off",
+   "src": "img/arrow_right_off.png",
+   "rect": [
+    940,
+    0,
+    84,
+    502
+   ]
+  },
+  {
+   "type": "image",
+   "id": "turn-right-on",
+   "src": "img/arrow_right_on.png",
+   "rect": [
+    940,
+    0,
+    84,
+    502
+   ],
+   "visible": "turn_right"
+  },
+  {
+   "type": "image",
+   "src": "img/dial_speed.png",
+   "rect": [
+    87,
+    57,
+    410,
+    410
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/dial_rpm.png",
+   "rect": [
+    527,
+    57,
+    410,
+    410
+   ]
+  },
+  {
+   "type": "arc",
+   "center": [
+    292,
+    262
+   ],
+   "start": -135,
+   "end": 135,
+   "min": 0,
+   "max": 180,
+   "radius": 146,
+   "width": 11,
+   "cap": "round",
+   "color": "#1c242e"
+  },
+  {
+   "type": "arc",
+   "center": [
+    292,
+    262
+   ],
+   "start": -135,
+   "end": 135,
+   "min": 0,
+   "max": 180,
+   "to": "speed",
+   "radius": 146,
+   "width": 11,
+   "cap": "round",
+   "gradient": [
+    [
+     0,
+     "#2ee66b"
+    ],
+    [
+     70,
+     "#c6e62e"
+    ],
+    [
+     120,
+     "#ffb020"
+    ],
+    [
+     155,
+     "#ff6a00"
+    ],
+    [
+     180,
+     "#ff3b2f"
+    ]
+   ]
+  },
+  {
+   "type": "ticks",
+   "center": [
+    292,
+    262
+   ],
+   "start": -135,
+   "end": 135,
+   "min": 0,
+   "max": 180,
+   "from": 0,
+   "to": 180,
+   "step": 20,
+   "marks": {
+    "inner": 126,
+    "outer": 138,
+    "width": 3,
+    "color": "#d7e0e8"
+   },
+   "labels": {
+    "text": "{v}",
+    "radius": 108,
+    "box": [
+     46,
+     26
+    ],
+    "size": 19,
+    "weight": 700,
+    "color": "#e8eef3"
+   }
+  },
+  {
+   "type": "arc",
+   "center": [
+    732,
+    262
+   ],
+   "start": -135,
+   "end": 135,
+   "min": 0,
+   "max": 10000,
+   "radius": 146,
+   "width": 11,
+   "cap": "round",
+   "color": "#1c242e"
+  },
+  {
+   "type": "arc",
+   "center": [
+    732,
+    262
+   ],
+   "start": -135,
+   "end": 135,
+   "min": 0,
+   "max": 10000,
+   "to": "rpm",
+   "radius": 146,
+   "width": 11,
+   "cap": "round",
+   "gradient": [
+    [
+     0,
+     "#2ee66b"
+    ],
+    [
+     4000,
+     "#c6e62e"
+    ],
+    [
+     6500,
+     "#ffb020"
+    ],
+    [
+     8500,
+     "#ff6a00"
+    ],
+    [
+     10000,
+     "#ff3b2f"
+    ]
+   ]
+  },
+  {
+   "type": "ticks",
+   "center": [
+    732,
+    262
+   ],
+   "start": -135,
+   "end": 135,
+   "min": 0,
+   "max": 10000,
+   "from": 0,
+   "to": 10000,
+   "step": 1000,
+   "marks": {
+    "inner": 126,
+    "outer": 138,
+    "width": 3,
+    "color": "v >= 8500 ? '#ff3b2f' : '#d7e0e8'"
+   },
+   "labels": {
+    "text": "{round(v / 1000)}",
+    "radius": 108,
+    "box": [
+     34,
+     26
+    ],
+    "size": 19,
+    "weight": 700,
+    "color": "v >= 8500 ? '#ff3b2f' : '#e8eef3'"
+   }
+  },
+  {
+   "type": "group",
+   "translate": [
+    5,
+    7
+   ],
+   "rotate": "-135 + 270 * clamp((time < 1.6 ? sin(clamp(time / 1.6, 0, 1) * 3.14159) : speed / 180), 0, 1)",
+   "origin": [
+    292,
+    262
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "src": "img/needle_shadow.png",
+     "rect": [
+      275,
+      92,
+      34,
+      170
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "rotate": "-135 + 270 * clamp((time < 1.6 ? sin(clamp(time / 1.6, 0, 1) * 3.14159) : speed / 180), 0, 1)",
+   "origin": [
+    292,
+    262
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "src": "img/needle.png",
+     "rect": [
+      275,
+      92,
+      34,
+      170
+     ]
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/cap.png",
+   "rect": [
+    264,
+    234,
+    56,
+    56
+   ]
+  },
+  {
+   "type": "group",
+   "translate": [
+    5,
+    7
+   ],
+   "rotate": "-135 + 270 * clamp((time < 1.6 ? sin(clamp(time / 1.6, 0, 1) * 3.14159) : rpm / 10000), 0, 1)",
+   "origin": [
+    732,
+    262
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "src": "img/needle_shadow.png",
+     "rect": [
+      715,
+      92,
+      34,
+      170
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "rotate": "-135 + 270 * clamp((time < 1.6 ? sin(clamp(time / 1.6, 0, 1) * 3.14159) : rpm / 10000), 0, 1)",
+   "origin": [
+    732,
+    262
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "src": "img/needle.png",
+     "rect": [
+      715,
+      92,
+      34,
+      170
+     ]
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "src": "img/cap.png",
+   "rect": [
+    704,
+    234,
+    56,
+    56
+   ]
+  },
+  {
+   "type": "text",
+   "id": "speed-digital",
+   "rect": [
+    212,
+    296,
+    160,
+    50
+   ],
+   "align": "center",
+   "size": 48,
+   "weight": 800,
+   "text": "{round(speed)}",
+   "color": "#b9f53d"
+  },
+  {
+   "type": "text",
+   "id": "speed-unit",
+   "rect": [
+    242,
+    348,
+    100,
+    20
+   ],
+   "align": "center",
+   "size": 15,
+   "weight": 700,
+   "text": "{speed_unit}",
+   "color": "#dcf7a0"
+  },
+  {
+   "type": "text",
+   "id": "rpm-digital",
+   "rect": [
+    652,
+    296,
+    160,
+    50
+   ],
+   "align": "center",
+   "size": 48,
+   "weight": 800,
+   "text": "{floor(round(rpm / 100) / 10)},{round(rpm / 100) % 10}",
+   "color": "#b9f53d"
+  },
+  {
+   "type": "text",
+   "id": "rpm-unit",
+   "rect": [
+    662,
+    348,
+    140,
+    20
+   ],
+   "align": "center",
+   "size": 15,
+   "weight": 700,
+   "text": "×1000 rpm",
+   "color": "#dcf7a0"
+  },
+  {
+   "type": "image",
+   "src": "img/logo.png",
+   "rect": [
+    437,
+    4,
+    150,
+    126
+   ],
+   "fit": "contain"
+  },
+  {
+   "type": "image",
+   "id": "lamps-panel",
+   "src": "img/lamps_panel.png",
+   "rect": [
+    300,
+    468,
+    424,
+    34
+   ]
+  },
+  {
+   "type": "text",
+   "id": "lamps",
+   "rect": [
+    312,
+    471,
+    400,
+    28
+   ],
+   "align": "center",
+   "size": 20,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "ABS",
+     "color": "time < 1.2 || abs ? '#ffb020' : '#63798d'"
+    },
+    {
+     "text": "ENG",
+     "gap": 10,
+     "color": "time < 1.2 || engine ? '#ffb020' : '#63798d'"
+    },
+    {
+     "text": "HIGH",
+     "gap": 10,
+     "color": "time < 1.2 || high_beam ? '#2fa8ff' : '#63798d'"
+    },
+    {
+     "text": "TCS",
+     "gap": 10,
+     "color": "time < 1.2 || tcs_off ? '#ffb020' : '#63798d'"
+    },
+    {
+     "text": "SERV",
+     "gap": 10,
+     "color": "time < 1.2 || service ? '#ffb020' : '#63798d'"
+    },
+    {
+     "text": "TPMS",
+     "gap": 10,
+     "color": "time < 1.2 || tpms_alarm ? '#ff3b2f' : '#63798d'"
+    },
+    {
+     "text": "OIL",
+     "gap": 10,
+     "color": "time < 1.2 || oil ? '#ff3b2f' : '#63798d'"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "mode-letter",
+   "rect": [
+    462,
+    368,
+    100,
+    74
+   ],
+   "align": "center",
+   "text": "{eco_sport == 1 ? 'S' : 'E'}",
+   "size": 64,
+   "weight": 700,
+   "color": "eco_sport == 1 ? '#ffae00' : '#3ee08a'"
+  },
+  {
+   "type": "text",
+   "id": "mode-word",
+   "rect": [
+    452,
+    442,
+    120,
+    24
+   ],
+   "align": "center",
+   "text": "{eco_sport == 1 ? 'SPORT' : 'ECO'}",
+   "size": 17,
+   "weight": 700,
+   "spacing": 2,
+   "color": "eco_sport == 1 ? '#ffae00' : '#3ee08a'"
+  },
+  {
+   "type": "path",
+   "rect": [
+    18,
+    518,
+    28,
+    34
+   ],
+   "viewBox": [
+    0,
+    0,
+    48,
+    48
+   ],
+   "d": "M 8 40 L 8 9 L 27 9 L 27 40 M 5 40 L 30 40 M 12 13 L 23 13 L 23 22 L 12 22 Z M 27 25 L 32 25 L 32 34 C 32 40 40 40 40 34 L 40 18 L 36 14",
+   "stroke": {
+    "color": "fuel_bars >= 0 && fuel_bars <= 2 ? '#ff3b2f' : '#ffb020'",
+    "width": 3.5,
+    "cap": "round",
+    "join": "round"
+   }
+  },
+  {
+   "type": "bar",
+   "id": "fuel",
+   "rect": [
+    56,
+    520,
+    92,
+    15
+   ],
+   "min": 0,
+   "max": 8,
+   "value": "max(fuel_bars, 0)",
+   "segments": 8,
+   "gap": 3,
+   "corner": 2,
+   "fill": "fuel_bars >= 0 && fuel_bars <= 2 ? '#ff3b2f' : '#ffb020'",
+   "track": "#2a2118"
+  },
+  {
+   "type": "text",
+   "rect": [
+    42,
+    540,
+    116,
+    30
+   ],
+   "align": "center",
+   "size": 24,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{round(range)}"
+    },
+    {
+     "text": " {dist_unit}",
+     "size": 15,
+     "color": "#9fb0bf"
+    }
+   ]
+  },
+  {
+   "type": "path",
+   "rect": [
+    178,
+    520,
+    24,
+    40
+   ],
+   "viewBox": [
+    0,
+    0,
+    48,
+    64
+   ],
+   "d": "M10 4 L38 4 L38 60 L10 60 Z M20 54 L28 54",
+   "stroke": {
+    "color": "bt_connected ? '#3ee08a' : '#4a5d70'",
+    "width": 4,
+    "cap": "round",
+    "join": "round"
+   }
+  },
+  {
+   "type": "path",
+   "rect": [
+    208,
+    524,
+    34,
+    30
+   ],
+   "viewBox": [
+    0,
+    0,
+    64,
+    48
+   ],
+   "d": "M20 6 a14 14 0 1 0 0.1 0 M20 20 L20 34 M32 26 L46 26 L46 34 M40 26 L40 32",
+   "stroke": {
+    "color": "bt_connected ? '#3ee08a' : '#4a5d70'",
+    "width": 4.5,
+    "cap": "round",
+    "join": "round"
+   }
+  },
+  {
+   "type": "bluetooth",
+   "id": "bt",
+   "rect": [
+    218,
+    556,
+    16,
+    24
+   ],
+   "color": "#3ee08a"
+  },
+  {
+   "type": "text",
+   "rect": [
+    260,
+    512,
+    86,
+    20
+   ],
+   "text": "MOTOR",
+   "size": 15,
+   "weight": 700,
+   "spacing": 1,
+   "color": "#ff4d42"
+  },
+  {
+   "type": "text",
+   "rect": [
+    260,
+    534,
+    92,
+    40
+   ],
+   "size": 30,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{has_water_temp ? round(water_temp) : '--'}",
+     "color": "coolant_hot || water_temp > 110 ? '#ff3b2f' : '#f2f5f8'"
+    },
+    {
+     "text": " °C",
+     "size": 16,
+     "color": "#9fb0bf"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    354,
+    512,
+    92,
+    20
+   ],
+   "text": "CONSUMO",
+   "size": 15,
+   "weight": 700,
+   "spacing": 1,
+   "color": "#2ee66b"
+  },
+  {
+   "type": "text",
+   "rect": [
+    354,
+    534,
+    96,
+    40
+   ],
+   "size": 30,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{avg_fuel < 0 ? '--' : floor(round(avg_fuel * 10) / 10) + ',' + (round(avg_fuel * 10) % 10)}"
+    },
+    {
+     "text": " l/100",
+     "size": 14,
+     "color": "#9fb0bf"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    464,
+    512,
+    134,
+    20
+   ],
+   "text": "NEUMÁTICOS",
+   "size": 14,
+   "weight": 700,
+   "spacing": 1,
+   "color": "#2fa8ff"
+  },
+  {
+   "type": "text",
+   "rect": [
+    464,
+    534,
+    140,
+    40
+   ],
+   "size": 30,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{tpms_front_has_temp ? round(tpms_front_temp) : '--'}",
+     "color": "tpms_front_alarm ? '#ff3b2f' : '#f2f5f8'"
+    },
+    {
+     "text": " / ",
+     "size": 20,
+     "color": "#9fb0bf"
+    },
+    {
+     "text": "{tpms_rear_has_temp ? round(tpms_rear_temp) : '--'}",
+     "color": "tpms_rear_alarm ? '#ff3b2f' : '#f2f5f8'"
+    },
+    {
+     "text": " °C",
+     "size": 16,
+     "color": "#9fb0bf"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    608,
+    512,
+    156,
+    20
+   ],
+   "text": "RUEDAS",
+   "size": 15,
+   "weight": 700,
+   "spacing": 1,
+   "color": "#ffd21f"
+  },
+  {
+   "type": "text",
+   "rect": [
+    608,
+    534,
+    162,
+    40
+   ],
+   "size": 30,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{tpms_front_text}",
+     "size": 23,
+     "color": "tpms_front_alarm ? '#ff3b2f' : '#f2f5f8'"
+    },
+    {
+     "text": " / ",
+     "size": 20,
+     "color": "#9fb0bf"
+    },
+    {
+     "text": "{tpms_rear_text}",
+     "size": 23,
+     "color": "tpms_rear_alarm ? '#ff3b2f' : '#f2f5f8'"
+    },
+    {
+     "text": " {pressure_unit}",
+     "size": 13,
+     "color": "#9fb0bf"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    774,
+    512,
+    94,
+    20
+   ],
+   "text": "VOLTAJE",
+   "size": 15,
+   "weight": 700,
+   "spacing": 1,
+   "color": "#b07bff"
+  },
+  {
+   "type": "text",
+   "rect": [
+    774,
+    534,
+    100,
+    40
+   ],
+   "size": 30,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{fixed(volt, 1)}",
+     "size": 24,
+     "color": "volt > 0 && volt < 11.8 ? '#ff3b2f' : '#f2f5f8'"
+    },
+    {
+     "text": " V",
+     "size": 16,
+     "color": "#9fb0bf"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "rect": [
+    878,
+    512,
+    134,
+    20
+   ],
+   "text": "HORA",
+   "size": 15,
+   "weight": 700,
+   "spacing": 1,
+   "color": "#ff8a1f"
+  },
+  {
+   "type": "text",
+   "rect": [
+    878,
+    534,
+    140,
+    40
+   ],
+   "size": 30,
+   "weight": 700,
+   "spans": [
+    {
+     "text": "{clock}",
+     "size": 24
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "fault-panel",
+   "src": "img/fault_panel.png",
+   "rect": [
+    252,
+    136,
+    520,
+    38
+   ],
+   "visible": "fault"
+  },
+  {
+   "type": "text",
+   "id": "fault-text",
+   "rect": [
+    262,
+    141,
+    500,
+    28
+   ],
+   "align": "center",
+   "size": 20,
+   "weight": 700,
+   "text": "{fault_text}",
+   "color": "#ffb3ab",
+   "visible": "fault"
+  }
+ ]
+}
