@@ -1,0 +1,7 @@
+703T Classic Tour v1.0 | 703T Project.
+Original dial geometry, layout and needle art. Independent theme; no Honda / Forza graphics or branding.
+Warning/heat vectors: drkbcn/OpenLauncher_ZT examples/icons, MIT; see OpenLauncher-MIT.txt.
+Saira SemiCondensed: SIL OFL 1.1; see fonts/OFL.txt.
+No launcher binary, firmware, license key, or signature included.
+
+1.0.1 adjusted by OpenLauncher (CC-BY-NC-4.0 changes notice): oil and coolant lamps, low fuel at fuel_bars <= 2, fault code banner, keyless lamp position.

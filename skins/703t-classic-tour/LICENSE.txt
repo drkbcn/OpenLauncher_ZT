@@ -1,0 +1,2 @@
+Skin design and accompanying documentation: Creative Commons Attribution-NonCommercial 4.0 International (CC-BY-NC-4.0). https://creativecommons.org/licenses/by-nc/4.0/
+Bundled example icon vectors: MIT, OpenLauncher-MIT.txt. Saira fonts: SIL OFL 1.1, fonts/OFL.txt. Third-party materials retain their respective licenses.
