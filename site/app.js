@@ -40,7 +40,8 @@ async function show(s) {
   if (s === current) return;
   current = s;
   const mine = ++turn, shot = $("shot"), glass = shot.parentNode, before = shot.getAttribute("src"), next = new Image();
-  $("info").innerHTML = `<h2>${esc(s.name)}</h2>
+  const screens = (s.screens || []).map((c, i) => `<button type="button" data-shot="${esc(c.image)}" aria-pressed="${!i}">${esc(c.label)}</button>`).join("");
+  $("info").innerHTML = `${screens && `<div class="screens" role="group" aria-label="Screens of this skin">${screens}</div>`}<h2>${esc(s.name)}</h2>
     <p class="by">By ${esc(s.author)}${s.official ? ", official skin" : ""}${s.added ? `. Added ${day(s)}` : ""}</p><p>${esc(about(s))}</p>
     <dl class="specs"><div><dt>Licence</dt><dd>${access(s) === "free" ? "Free, no PRO needed" : "Needs OpenLauncher PRO"}</dd></div>
     <div><dt>Drawn for</dt><dd>${res(s)}</dd></div><div><dt>Version</dt><dd>${esc(s.version)}, ${kb(s.bytes)}, ${esc(s.license)}</dd></div></dl>
@@ -109,6 +110,14 @@ addEventListener("popstate", () => {
   else if (skins.length && (s || !location.hash)) show(s || skins[0]);
 });
 $("close").addEventListener("click", () => sheet.close());
+$("info").addEventListener("click", e => {
+  const b = e.target.closest("[data-shot]");
+  if (!b) return;
+  turn++; // a skin still turning over must not put its first picture back
+  $("shot").parentNode.classList.remove("turning");
+  $("shot").src = b.dataset.shot;
+  for (const o of b.parentNode.children) o.setAttribute("aria-pressed", o === b);
+});
 $("prev").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
 sheet.addEventListener("keydown", e => { const by = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (by) step(by); });

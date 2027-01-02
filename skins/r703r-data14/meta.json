@@ -5,5 +5,15 @@
     "duo",
     "community",
     "dashboard"
+  ],
+  "screens": [
+    {
+      "file": "preview.png",
+      "label": "Sport"
+    },
+    {
+      "file": "screens/track.png",
+      "label": "Track"
+    }
   ]
 }

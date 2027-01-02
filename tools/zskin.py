@@ -61,7 +61,7 @@ def read_folder(folder):
         for n in sorted(names):
             path = os.path.join(root, n)
             rel = os.path.relpath(path, folder).replace(os.sep, "/")
-            if is_junk(rel):
+            if is_junk(rel) or rel.startswith("screens/"):  # catalog screenshots, not part of the skin
                 continue
             if os.path.islink(path) or not os.path.isfile(path):
                 raise SystemExit(f"error: {rel}: only regular files (no links)")

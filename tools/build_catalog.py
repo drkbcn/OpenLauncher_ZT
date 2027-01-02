@@ -75,10 +75,23 @@ def collect():
                 errs.append(f"{tag}: preview.png is larger than {MAX_PREVIEW // 1000} KB")
             elif not prev.startswith(b"\x89PNG"):
                 errs.append(f"{tag}: preview.png is not a PNG")
+            # more than one dash page: "screens": [{"file": "preview.png", "label": "Sport"}, {"file": "screens/track.png", ...}]
+            screens = []
+            for sc in meta.get("screens", []):
+                rel, label = str(sc.get("file", "")), str(sc.get("label", "")).strip()
+                path = os.path.join(folder, rel)
+                if not label or not (rel == "preview.png" or (rel.startswith("screens/") and ".." not in rel)) or os.path.islink(path) or not os.path.isfile(path):
+                    errs.append(f"{tag}: meta.json screen '{rel}' needs a label and must be preview.png or a file in screens/")
+                    continue
+                with open(path, "rb") as f:
+                    data = f.read()
+                if len(data) > MAX_PREVIEW or not data.startswith(b"\x89PNG"):
+                    errs.append(f"{tag}: {rel} must be a PNG of at most {MAX_PREVIEW // 1000} KB")
+                screens.append((label, data))
             errors += errs
             if not errs:
                 entries.append(dict(origin=origin, folder=folder, skin=skin, files=files,
-                                    license=lic, tags=[t.lower() for t in tags], preview=prev))
+                                    license=lic, tags=[t.lower() for t in tags], preview=prev, screens=screens))
     return entries, errors
 
 
@@ -109,6 +122,13 @@ def build(entries, out):
             "size": [w, h], "bytes": len(data), "added": added(e["folder"]),
             "sha256": hashlib.sha256(data).hexdigest(),
             "download": f"skins/{fname}", "preview": f"previews/{s['id']}.png"})
+        if len(e["screens"]) > 1:
+            items[-1]["screens"] = []
+            for n, (label, data) in enumerate(e["screens"], 1):
+                image = f"previews/{s['id']}-{n}.png"
+                with open(os.path.join(out, image), "wb") as f:
+                    f.write(data)
+                items[-1]["screens"].append({"label": label, "image": image})
     with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": SCHEMA, "skins": items}, f, indent=1, ensure_ascii=False)
     site = os.path.join(ROOT, "site")

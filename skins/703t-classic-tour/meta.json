@@ -6,5 +6,15 @@
     "classic",
     "touring",
     "dashboard"
+  ],
+  "screens": [
+    {
+      "file": "preview.png",
+      "label": "Dials"
+    },
+    {
+      "file": "screens/camera.png",
+      "label": "Camera"
+    }
   ]
 }

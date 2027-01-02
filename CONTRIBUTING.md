@@ -21,6 +21,8 @@ skins/my-skin/
 - `license`: **required**. The license you give others for your skin. You choose it. Use an SPDX id
   (`CC-BY-4.0`, `CC-BY-NC-4.0`, `MIT`, ...). You keep the authorship of your work.
 - `tags`: optional, a few lowercase words that help people search.
+- Skins with more than one dash page need nothing from you: we add their screenshots (`screens/` and
+  `"screens"` in `meta.json`) when we review them. They are not part of the `.zskin`.
 
 In `skin.json`, `id`, `name`, `author`, `version` and `description` must be filled in. The folder name
 must be the same as the `id`, and the `id` must not be taken yet (the official skins' ids are reserved).
