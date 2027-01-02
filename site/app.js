@@ -41,7 +41,8 @@ async function show(s) {
   current = s;
   const mine = ++turn, shot = $("shot"), glass = shot.parentNode, before = shot.getAttribute("src"), next = new Image();
   const screens = (s.screens || []).map((c, i) => `<button type="button" data-shot="${esc(c.image)}" aria-pressed="${!i}">${esc(c.label)}</button>`).join("");
-  $("info").innerHTML = `${screens && `<div class="screens" role="group" aria-label="Screens of this skin">${screens}</div>`}<h2>${esc(s.name)}</h2>
+  $("screens").innerHTML = screens;
+  $("info").innerHTML = `<h2>${esc(s.name)}</h2>
     <p class="by">By ${esc(s.author)}${s.official ? ", official skin" : ""}${s.added ? `. Added ${day(s)}` : ""}</p><p>${esc(about(s))}</p>
     <dl class="specs"><div><dt>Licence</dt><dd>${access(s) === "free" ? "Free, no PRO needed" : "Needs OpenLauncher PRO"}</dd></div>
     <div><dt>Drawn for</dt><dd>${res(s)}</dd></div><div><dt>Version</dt><dd>${esc(s.version)}, ${kb(s.bytes)}, ${esc(s.license)}</dd></div></dl>
@@ -77,7 +78,7 @@ function render() {
   if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
   $("grid").innerHTML = list.slice(0, shown).map(s => `<button type="button" data-id="${esc(s.id)}">
     <img src="${esc(s.preview)}" width="1280" height="720" alt="" loading="lazy"><h3>${esc(s.name)}</h3>
-    <span class="meta">By ${esc(s.author)}. <span class="tier">${access(s) === "free" ? "Free" : "Needs PRO"}</span>${fresh(s) ? '<span class="fresh">New</span>' : ""}</span></button>`).join("") +
+    <span class="meta">By ${esc(s.author)}. <span class="tier">${access(s) === "free" ? "Free" : "Needs PRO"}</span>${fresh(s) ? '<span class="fresh">New</span>' : ""}${s.screens ? `<span class="pages">${s.screens.length} screens</span>` : ""}</span></button>`).join("") +
     (list.length > shown ? "" : `<a class="slot" href="#share"><h3>${list.length ? "Yours could be next" : "Nothing matches"}</h3>${list.length ? "See how to share a skin" : "Try fewer filters, or make it yourself"}</a>`);
   $("more").hidden = list.length <= shown;
   $("count").textContent = list.length + (list.length === 1 ? " skin" : " skins");
@@ -110,7 +111,7 @@ addEventListener("popstate", () => {
   else if (skins.length && (s || !location.hash)) show(s || skins[0]);
 });
 $("close").addEventListener("click", () => sheet.close());
-$("info").addEventListener("click", e => {
+$("screens").addEventListener("click", e => {
   const b = e.target.closest("[data-shot]");
   if (!b) return;
   turn++; // a skin still turning over must not put its first picture back

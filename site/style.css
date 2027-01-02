@@ -64,6 +64,7 @@ footer{border-top:1px solid #ffffff24;color:var(--haze);font-size:16px;padding:3
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:root{transition:none!important}}
 
 /* Buttons for the skins with more than one dash page */
-.screens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.screens{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}.screens:empty{display:none}
+.pages{display:inline-block;border:1px solid #ffffff59;border-radius:3px;font-size:14px;font-weight:700;line-height:1;padding:3px 7px;margin-left:8px;color:var(--snow)}
 .screens button{font:600 16px/1 Saira,sans-serif;color:inherit;background:#0b0f1499;border:1px solid #ffffff59;border-radius:4px;padding:10px 14px;cursor:pointer}
 .screens button[aria-pressed=true]{background:var(--skin);border-color:var(--skin);color:var(--ink)}
