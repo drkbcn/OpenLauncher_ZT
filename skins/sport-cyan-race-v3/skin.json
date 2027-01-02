@@ -1,0 +1,1305 @@
+{
+    "author": "oldking80",
+    "background": {
+        "color": "#05070a",
+        "image": "img/background-small.png"
+    },
+    "defaults": {
+        "color": "#e8eef3",
+        "font": "Saira SemiCondensed",
+        "size": 18,
+        "weight": 500
+    },
+    "description": "Dashboard sportiva ciano e arancione",
+    "elements": [
+        {
+            "d": "M 118.0 137 L 157.0 137 L 146.0 185 L 107.0 185 Z",
+            "fill": "rpm >= rpm_scale * 0.041667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.020833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.020833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_001",
+            "type": "path"
+        },
+        {
+            "d": "M 162.6 137 L 201.6 137 L 190.6 185 L 151.6 185 Z",
+            "fill": "rpm >= rpm_scale * 0.083333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.062500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.062500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_002",
+            "type": "path"
+        },
+        {
+            "d": "M 207.2 137 L 246.2 137 L 235.2 185 L 196.2 185 Z",
+            "fill": "rpm >= rpm_scale * 0.125000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.104167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.104167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_003",
+            "type": "path"
+        },
+        {
+            "d": "M 251.8 137 L 290.8 137 L 279.8 185 L 240.8 185 Z",
+            "fill": "rpm >= rpm_scale * 0.166667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.145833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.145833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_004",
+            "type": "path"
+        },
+        {
+            "d": "M 296.4 137 L 335.4 137 L 324.4 185 L 285.4 185 Z",
+            "fill": "rpm >= rpm_scale * 0.208333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.187500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.187500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_005",
+            "type": "path"
+        },
+        {
+            "d": "M 341.0 137 L 380.0 137 L 369.0 185 L 330.0 185 Z",
+            "fill": "rpm >= rpm_scale * 0.250000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.229167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.229167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_006",
+            "type": "path"
+        },
+        {
+            "d": "M 385.6 137 L 424.6 137 L 413.6 185 L 374.6 185 Z",
+            "fill": "rpm >= rpm_scale * 0.291667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.270833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.270833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_007",
+            "type": "path"
+        },
+        {
+            "d": "M 430.2 137 L 469.2 137 L 458.2 185 L 419.2 185 Z",
+            "fill": "rpm >= rpm_scale * 0.333333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.312500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.312500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_008",
+            "type": "path"
+        },
+        {
+            "d": "M 474.8 137 L 513.8 137 L 502.8 185 L 463.8 185 Z",
+            "fill": "rpm >= rpm_scale * 0.375000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.354167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.354167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_009",
+            "type": "path"
+        },
+        {
+            "d": "M 519.4 137 L 558.4 137 L 547.4 185 L 508.4 185 Z",
+            "fill": "rpm >= rpm_scale * 0.416667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.395833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.395833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_010",
+            "type": "path"
+        },
+        {
+            "d": "M 564.0 137 L 603.0 137 L 592.0 185 L 553.0 185 Z",
+            "fill": "rpm >= rpm_scale * 0.458333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.437500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.437500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_011",
+            "type": "path"
+        },
+        {
+            "d": "M 608.6 137 L 647.6 137 L 636.6 185 L 597.6 185 Z",
+            "fill": "rpm >= rpm_scale * 0.500000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.479167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.479167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_012",
+            "type": "path"
+        },
+        {
+            "d": "M 653.2 137 L 692.2 137 L 681.2 185 L 642.2 185 Z",
+            "fill": "rpm >= rpm_scale * 0.541667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.520833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.520833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_013",
+            "type": "path"
+        },
+        {
+            "d": "M 697.8 137 L 736.8 137 L 725.8 185 L 686.8 185 Z",
+            "fill": "rpm >= rpm_scale * 0.583333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.562500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.562500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_014",
+            "type": "path"
+        },
+        {
+            "d": "M 742.4 137 L 781.4 137 L 770.4 185 L 731.4 185 Z",
+            "fill": "rpm >= rpm_scale * 0.625000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.604167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.604167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_015",
+            "type": "path"
+        },
+        {
+            "d": "M 787.0 137 L 826.0 137 L 815.0 185 L 776.0 185 Z",
+            "fill": "rpm >= rpm_scale * 0.666667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.645833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.645833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_016",
+            "type": "path"
+        },
+        {
+            "d": "M 831.6 137 L 870.6 137 L 859.6 185 L 820.6 185 Z",
+            "fill": "rpm >= rpm_scale * 0.708333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.687500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.687500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_017",
+            "type": "path"
+        },
+        {
+            "d": "M 876.2 137 L 915.2 137 L 904.2 185 L 865.2 185 Z",
+            "fill": "rpm >= rpm_scale * 0.750000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.729167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.729167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_018",
+            "type": "path"
+        },
+        {
+            "d": "M 920.8 137 L 959.8 137 L 948.8 185 L 909.8 185 Z",
+            "fill": "rpm >= rpm_scale * 0.791667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.770833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.770833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_019",
+            "type": "path"
+        },
+        {
+            "d": "M 965.4 137 L 1004.4 137 L 993.4 185 L 954.4 185 Z",
+            "fill": "rpm >= rpm_scale * 0.833333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.812500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.812500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_020",
+            "type": "path"
+        },
+        {
+            "d": "M 1010.0 137 L 1049.0 137 L 1038.0 185 L 999.0 185 Z",
+            "fill": "rpm >= rpm_scale * 0.875000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.854167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.854167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_021",
+            "type": "path"
+        },
+        {
+            "d": "M 1054.6 137 L 1093.6 137 L 1082.6 185 L 1043.6 185 Z",
+            "fill": "rpm >= rpm_scale * 0.916667 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.895833 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.895833 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_022",
+            "type": "path"
+        },
+        {
+            "d": "M 1099.2 137 L 1138.2 137 L 1127.2 185 L 1088.2 185 Z",
+            "fill": "rpm >= rpm_scale * 0.958333 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.937500 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.937500 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_023",
+            "type": "path"
+        },
+        {
+            "d": "M 1143.8 137 L 1182.8 137 L 1171.8 185 L 1132.8 185 Z",
+            "fill": "rpm >= rpm_scale * 1.000000 ? (rpm >= rpm_redline ? (sin(time * 6) > 0 ? '#ff2434' : '#981523') : (rpm_scale * 0.979167 >= rpm_redline ? '#ff2832' : '#00e9f2')) : (rpm_scale * 0.979167 >= rpm_redline ? '#501820' : '#28323b')",
+            "id": "editable_overlays_024",
+            "type": "path"
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_025",
+            "italic": true,
+            "rect": [
+                72,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 0/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_026",
+            "italic": true,
+            "rect": [
+                257,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 1/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_027",
+            "italic": true,
+            "rect": [
+                442,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 2/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_028",
+            "italic": true,
+            "rect": [
+                627,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 3/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_029",
+            "italic": true,
+            "rect": [
+                812,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 4/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_030",
+            "italic": true,
+            "rect": [
+                997,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 5/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_031",
+            "italic": true,
+            "rect": [
+                1182,
+                188,
+                65,
+                56
+            ],
+            "size": 38,
+            "text": "{round(rpm_scale * 6/6000)}",
+            "type": "text",
+            "visible": false,
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= rpm_redline ? '#ffb020' : '#ffffff'",
+            "id": "editable_overlays_032",
+            "italic": true,
+            "opacity": "rpm >= rpm_redline ? 0.8 + 0.2 * sin(time * 8) : 1",
+            "rect": [
+                370,
+                320,
+                235,
+                205
+            ],
+            "size": "is_368g ? 72 : 184",
+            "text": "{is_368g ? round(rpm) : gear_text}",
+            "type": "text",
+            "weight": 900
+        },
+        {
+            "align": "center",
+            "color": "(speed_kmh > 200) ? '#ff3b2f' : '#f6f7fa'",
+            "id": "editable_overlays_033",
+            "italic": true,
+            "opacity": "(speed_kmh > 200) ? 0.65 + 0.35 * sin(time * 8) : 1",
+            "rect": [
+                730,
+                286,
+                475,
+                211
+            ],
+            "size": 168,
+            "text": "{speed}",
+            "type": "text",
+            "weight": 900
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_034",
+            "italic": true,
+            "rect": [
+                1030,
+                497,
+                150,
+                44
+            ],
+            "size": 34,
+            "text": "{speed_unit}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "coolant_hot || (has_water_temp && water_temp > 110) ? '#ff2832' : '#f6f7fa'",
+            "id": "editable_overlays_035",
+            "italic": true,
+            "opacity": "coolant_hot || (has_water_temp && water_temp > 110) ? 0.8 + 0.2 * sin(time * 8) : 1",
+            "rect": [
+                45,
+                635,
+                170,
+                65
+            ],
+            "size": 41,
+            "text": "{has_water_temp ? water_temp + ' °C' : '--'}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_037",
+            "rect": [
+                565,
+                650,
+                128,
+                24
+            ],
+            "size": 20,
+            "text": "{tpms_enabled && tpms_front_state > 0 && tpms_front_state < 3 ? tpms_front_text : '--'} {pressure_unit}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_038",
+            "rect": [
+                704,
+                650,
+                125,
+                24
+            ],
+            "size": 20,
+            "text": "{tpms_enabled && tpms_rear_state > 0 && tpms_rear_state < 3 ? tpms_rear_text : '--'} {pressure_unit}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_039",
+            "rect": [
+                852,
+                635,
+                200,
+                65
+            ],
+            "size": 38,
+            "text": "{volt > 0 ? fixed(volt,1) + ' V' : '--'}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#f6f7fa",
+            "id": "editable_overlays_040",
+            "rect": [
+                1070,
+                635,
+                194,
+                65
+            ],
+            "size": 43,
+            "text": "{clock}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "d": "M 4 24 L 21 9 L 21 17 L 43 17 L 43 31 L 21 31 L 21 39 Z",
+            "fill": "#37f04b",
+            "id": "editable_lamp_turn_left",
+            "rect": [
+                48,
+                21,
+                34,
+                34
+            ],
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "turn_left"
+        },
+        {
+            "d": "M 27 10 L 31 10 C 39 10 43 16 43 24 C 43 32 39 38 31 38 L 27 38 Z M 5 13 L 21 13 M 5 20 L 21 20 M 5 27 L 21 27 M 5 34 L 21 34",
+            "id": "editable_lamp_high_beam",
+            "rect": [
+                179,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#50aaff",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "high_beam"
+        },
+        {
+            "d": "M 9 13 C 4 19 4 29 9 35 M 39 13 C 44 19 44 29 39 35 M 12 30 L 15 18 L 18 30 M 13 26 L 17 26 M 21 30 L 21 18 L 24 18 C 29 18 29 24 24 24 L 21 24 M 24 24 C 29 24 30 30 24 30 L 21 30 M 35 19 C 29 16 29 22 33 24 C 38 26 37 32 31 29",
+            "id": "editable_lamp_abs",
+            "rect": [
+                310,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#ffb420",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "abs"
+        },
+        {
+            "d": "M 24 5 C 19 5 16 8 16 14 C 16 20 19 24 24 24 C 29 24 32 20 32 14 C 32 8 29 5 24 5 Z M 21 9 L 27 13 M 21 15 L 27 19 M 7 27 C 10 23 13 23 16 27 M 32 27 C 35 23 38 23 41 27 M 9 33 C 5 33 5 41 9 41 C 13 41 13 33 9 33 Z M 18 41 L 18 33 L 23 33 M 18 37 L 22 37 M 28 41 L 28 33 L 33 33 M 28 37 L 32 37",
+            "id": "editable_lamp_tcs_off",
+            "rect": [
+                441,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#ffb420",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "tcs_off"
+        },
+        {
+            "d": "M 12 10 L 29 10 M 20 10 L 20 15 M 8 19 L 12 19 L 16 15 L 30 15 L 34 19 L 39 19 L 39 23 L 43 23 L 43 33 L 37 33 L 34 37 L 16 37 L 12 33 L 8 33 Z M 5 21 L 5 31 M 5 26 L 8 26",
+            "id": "editable_lamp_engine",
+            "rect": [
+                572,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#ffb420",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "engine"
+        },
+        {
+            "d": "M 4 19 L 12 21 L 15 18 L 30 18 L 34 22 L 45 16 L 33 34 L 14 34 L 12 31 L 12 25 L 4 23 Z M 21 18 L 21 13 M 16 13 L 26 13 M 43 25 C 45 28 45 31 43 32 C 41 31 41 28 43 25 Z",
+            "id": "editable_lamp_oil",
+            "rect": [
+                703,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#ff3345",
+                "join": "round",
+                "width": 3.2
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "oil"
+        },
+        {
+            "d": "M 19 29 L 19 10 C 19 4 29 4 29 10 L 29 29 C 31 30 32 32 32 34 M 24 15 L 24 31 M 5 39 C 9 35 13 43 17 39 C 21 35 25 43 29 39 C 33 35 37 43 43 39",
+            "id": "editable_lamp_coolant",
+            "rect": [
+                834,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#ff3345",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "coolant_hot || (has_water_temp && water_temp > 110)"
+        },
+        {
+            "d": "M 11 9 C 5 17 5 31 11 39 L 37 39 C 43 31 43 17 37 9 M 15 34 L 15 39 M 24 34 L 24 39 M 33 34 L 33 39 M 24 14 L 24 25 M 24 30 L 24 30.1",
+            "id": "editable_lamp_tpms",
+            "rect": [
+                965,
+                21,
+                34,
+                34
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "#ffb420",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "tpms_alarm"
+        },
+        {
+            "d": "M 32 5 C 27 5 23 8 22 13 C 21 15 21 18 22 20 L 6 36 C 4 38 4 41 6 42 C 8 44 11 44 13 42 L 29 26 C 31 27 34 27 36 26 C 41 24 43 20 43 15 L 35 21 L 29 19 L 27 13 L 33 5 Z M 8 39 C 8 40 9 41 10 41 C 11 41 12 40 12 39 C 12 38 11 37 10 37 C 9 37 8 38 8 39 Z",
+            "fill": "#ffb420",
+            "id": "editable_lamp_service",
+            "rect": [
+                1096,
+                21,
+                34,
+                34
+            ],
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "service"
+        },
+        {
+            "d": "M 44 24 L 27 9 L 27 17 L 5 17 L 5 31 L 27 31 L 27 39 Z",
+            "fill": "#37f04b",
+            "id": "editable_lamp_turn_right",
+            "rect": [
+                1216,
+                21,
+                34,
+                34
+            ],
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ],
+            "visible": "turn_right"
+        },
+        {
+            "align": "center",
+            "color": "#9fb5bf",
+            "id": "editable_ride_info_and_tyres_051",
+            "rect": [
+                551,
+                678,
+                128,
+                25
+            ],
+            "size": 19,
+            "text": "{tpms_enabled && tpms_front_state > 0 && tpms_front_state < 3 && tpms_front_has_temp ? tpms_front_temp + ' °C' : '--'}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "#9fb5bf",
+            "id": "editable_ride_info_and_tyres_052",
+            "rect": [
+                690,
+                678,
+                128,
+                25
+            ],
+            "size": 19,
+            "text": "{tpms_enabled && tpms_rear_state > 0 && tpms_rear_state < 3 && tpms_rear_has_temp ? tpms_rear_temp + ' °C' : '--'}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "border": {
+                "color": "#46545d",
+                "width": 1
+            },
+            "corner": 6,
+            "fill": "#e6080e13",
+            "id": "editable_ride_info_and_tyres_053",
+            "rect": [
+                6,
+                300,
+                251,
+                200
+            ],
+            "type": "shape"
+        },
+        {
+            "align": "left",
+            "color": "#00e9f2",
+            "id": "editable_ride_info_and_tyres_054",
+            "italic": true,
+            "rect": [
+                16,
+                307,
+                272,
+                25
+            ],
+            "size": 21,
+            "text": "RIDE INFO",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "left",
+            "color": "#a9bbc6",
+            "id": "editable_ride_info_and_tyres_055",
+            "rect": [
+                18,
+                337,
+                82,
+                27
+            ],
+            "size": 15,
+            "text": "ODO",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "right",
+            "color": "#ffffff",
+            "id": "editable_ride_info_and_tyres_056",
+            "rect": [
+                89,
+                337,
+                155,
+                27
+            ],
+            "size": 15,
+            "text": "{round(odo)} {dist_unit}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "left",
+            "color": "#a9bbc6",
+            "id": "editable_ride_info_and_tyres_057",
+            "rect": [
+                18,
+                363,
+                82,
+                27
+            ],
+            "size": 15,
+            "text": "TRIP",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "right",
+            "color": "#ffffff",
+            "id": "editable_ride_info_and_tyres_058",
+            "rect": [
+                89,
+                363,
+                155,
+                20.9
+            ],
+            "size": 15,
+            "text": "{fixed(trip,1)} {dist_unit}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "left",
+            "color": "#a9bbc6",
+            "id": "editable_ride_info_and_tyres_059",
+            "rect": [
+                18,
+                389,
+                82,
+                27
+            ],
+            "size": 15,
+            "text": "RANGE",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "right",
+            "color": "#ffffff",
+            "id": "editable_ride_info_and_tyres_060",
+            "rect": [
+                89,
+                389,
+                155,
+                20.9
+            ],
+            "size": 15,
+            "text": "{range >= 0 ? round(range) + ' ' + dist_unit : '--'}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "left",
+            "color": "#a9bbc6",
+            "id": "editable_ride_info_and_tyres_061",
+            "rect": [
+                18,
+                415,
+                82,
+                27
+            ],
+            "size": 15,
+            "text": "AVG",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "align": "right",
+            "color": "#ffffff",
+            "id": "editable_ride_info_and_tyres_062",
+            "rect": [
+                89,
+                415,
+                155,
+                20.9
+            ],
+            "size": 15,
+            "text": "{avg_fuel >= 0 ? fixed(avg_fuel,1) + ' L/100km' : '--'}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "d": "M 5 29 L 9 29 L 9 39 L 5 39 Z M 9 30 L 35 30 L 35 38 L 9 38 M 35 32 L 43 32 M 35 36 L 43 36 M 14 30 L 14 38 M 20 30 L 20 38 M 26 30 L 26 38 M 12 23 C 9 20 15 18 12 14 M 22 23 C 19 20 25 18 22 14 M 32 23 C 29 20 35 18 32 14",
+            "id": "editable_status_grips",
+            "rect": [
+                17.5,
+                451,
+                40,
+                40
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "grip_heat > 0 ? '#ff831b' : '#69747a'",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ]
+        },
+        {
+            "align": "center",
+            "color": "#f3f5f6",
+            "id": "editable_ride_info_and_tyres_064",
+            "rect": [
+                54,
+                463,
+                30,
+                27
+            ],
+            "size": 15,
+            "text": "{grip_heat}",
+            "type": "text",
+            "weight": 700
+        },
+        {
+            "d": "M 17 35 L 17 10 L 36 5 L 36 29 M 17 12 L 36 7 M 17 35 C 17 40 8 42 7 38 C 6 35 11 33 17 33 M 36 29 C 36 34 27 36 26 32 C 25 29 30 27 36 27",
+            "id": "editable_ride_info_and_tyres_065",
+            "rect": [
+                151,
+                451,
+                40,
+                40
+            ],
+            "stroke": {
+                "cap": "round",
+                "color": "bt_music ? '#00e9f2' : '#69747a'",
+                "join": "round",
+                "width": 3.5
+            },
+            "type": "path",
+            "viewBox": [
+                0,
+                0,
+                48,
+                48
+            ]
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 0 && rpm < 1000 ? '#ffb020' : (0 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_0",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 0 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 0 && rpm < 1000 ? 47 : 30",
+            "text": "0",
+            "type": "text",
+            "visible": "rpm_scale >= 0",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 1000 && rpm < 2000 ? '#ffb020' : (1000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_1",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 1000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 1000 && rpm < 2000 ? 47 : 30",
+            "text": "1",
+            "type": "text",
+            "visible": "rpm_scale >= 1000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 2000 && rpm < 3000 ? '#ffb020' : (2000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_2",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 2000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 2000 && rpm < 3000 ? 47 : 30",
+            "text": "2",
+            "type": "text",
+            "visible": "rpm_scale >= 2000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 3000 && rpm < 4000 ? '#ffb020' : (3000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_3",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 3000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 3000 && rpm < 4000 ? 47 : 30",
+            "text": "3",
+            "type": "text",
+            "visible": "rpm_scale >= 3000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 4000 && rpm < 5000 ? '#ffb020' : (4000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_4",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 4000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 4000 && rpm < 5000 ? 47 : 30",
+            "text": "4",
+            "type": "text",
+            "visible": "rpm_scale >= 4000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 5000 && rpm < 6000 ? '#ffb020' : (5000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_5",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 5000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 5000 && rpm < 6000 ? 47 : 30",
+            "text": "5",
+            "type": "text",
+            "visible": "rpm_scale >= 5000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 6000 && rpm < 7000 ? '#ffb020' : (6000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_6",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 6000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 6000 && rpm < 7000 ? 47 : 30",
+            "text": "6",
+            "type": "text",
+            "visible": "rpm_scale >= 6000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 7000 && rpm < 8000 ? '#ffb020' : (7000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_7",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 7000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 7000 && rpm < 8000 ? 47 : 30",
+            "text": "7",
+            "type": "text",
+            "visible": "rpm_scale >= 7000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 8000 && rpm < 9000 ? '#ffb020' : (8000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_8",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 8000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 8000 && rpm < 9000 ? 47 : 30",
+            "text": "8",
+            "type": "text",
+            "visible": "rpm_scale >= 8000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 9000 && rpm < 10000 ? '#ffb020' : (9000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_9",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 9000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 9000 && rpm < 10000 ? 47 : 30",
+            "text": "9",
+            "type": "text",
+            "visible": "rpm_scale >= 9000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 10000 && rpm < 11000 ? '#ffb020' : (10000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_10",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 10000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 10000 && rpm < 11000 ? 47 : 30",
+            "text": "10",
+            "type": "text",
+            "visible": "rpm_scale >= 10000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 11000 && rpm < 12000 ? '#ffb020' : (11000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_11",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 11000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 11000 && rpm < 12000 ? 47 : 30",
+            "text": "11",
+            "type": "text",
+            "visible": "rpm_scale >= 11000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 12000 && rpm < 13000 ? '#ffb020' : (12000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_12",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 12000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 12000 && rpm < 13000 ? 47 : 30",
+            "text": "12",
+            "type": "text",
+            "visible": "rpm_scale >= 12000",
+            "weight": 700
+        },
+        {
+            "align": "center",
+            "color": "rpm >= 13000 ? '#ffb020' : (13000 >= rpm_redline ? '#ff2832' : '#ffffff')",
+            "id": "editable_rpm_label_13",
+            "italic": true,
+            "rect": [
+                "72 + 1105 * 13000 / max(rpm_scale, 1)",
+                188,
+                65,
+                56
+            ],
+            "size": "rpm >= 13000 ? 47 : 30",
+            "text": "13",
+            "type": "text",
+            "visible": "rpm_scale >= 13000",
+            "weight": 700
+        },
+        {
+            "comment": "part fuel_bar",
+            "elements": [
+                {
+                    "corner": 2,
+                    "fill": "fuel_bars >= 0 && fuel_bars <= 2 ? '#ff3b2f' : '#ff9b21'",
+                    "gap": 4,
+                    "max": 8,
+                    "min": 0,
+                    "rect": [
+                        220,
+                        649,
+                        220,
+                        20
+                    ],
+                    "segments": 8,
+                    "track": "#26ffffff",
+                    "type": "bar",
+                    "value": "fuel_bars"
+                }
+            ],
+            "scale": 0.8,
+            "translate": [
+                90,
+                138.2
+            ],
+            "type": "group"
+        },
+        {
+            "comment": "lamp cruise",
+            "elements": [
+                {
+                    "d": "M 9 36 C 6 33 5 29 5 25 C 5 14 13 7 24 7 C 35 7 43 14 43 25 C 43 29 42 33 39 36 M 10 36 L 38 36 M 13 19 L 15 20 M 24 13 L 24 15 M 35 19 L 33 20 M 24 29 L 33 22 M 29 22 L 33 22 L 32 26",
+                    "rect": [
+                        97,
+                        439,
+                        40,
+                        40
+                    ],
+                    "stroke": {
+                        "cap": "round",
+                        "color": "cruise_active ? '#3ee08a' : '#26ffffff'",
+                        "join": "round",
+                        "width": 3.5
+                    },
+                    "type": "path",
+                    "viewBox": [
+                        0,
+                        0,
+                        48,
+                        48
+                    ]
+                }
+            ],
+            "translate": [
+                -5.5,
+                12
+            ],
+            "type": "group"
+        },
+        {
+            "comment": "part v_rpm",
+            "elements": [
+                {
+                    "align": "center",
+                    "color": "rpm >= rpm_redline ? '#ff3b2f' : '#ffffff'",
+                    "rect": [
+                        341,
+                        516,
+                        300,
+                        32
+                    ],
+                    "size": 26,
+                    "spans": [
+                        {
+                            "text": "{round(rpm)}"
+                        }
+                    ],
+                    "type": "text",
+                    "weight": 600
+                }
+            ],
+            "translate": [
+                7,
+                -7
+            ],
+            "type": "group",
+            "visible": "!is_368g"
+        },
+        {
+            "fill": "#000000",
+            "id": "speed_graph_background_mask",
+            "rect": [
+                684,
+                510,
+                315,
+                38
+            ],
+            "type": "shape"
+        },
+        {
+            "d": "M 717 518 L 740 518 L 720 539 L 697 539 Z",
+            "fill": "speed_scale > 0 && speed_kmh >= speed_scale * 0.16666667 ? '#00e9f2' : '#26343c'",
+            "id": "speed_graph_0",
+            "type": "path"
+        },
+        {
+            "d": "M 741 518 L 786 518 L 766 539 L 721 539 Z",
+            "fill": "speed_scale > 0 && speed_kmh >= speed_scale * 0.33333333 ? '#00e9f2' : '#26343c'",
+            "id": "speed_graph_1",
+            "type": "path"
+        },
+        {
+            "d": "M 787 518 L 830 518 L 810 539 L 767 539 Z",
+            "fill": "speed_scale > 0 && speed_kmh >= speed_scale * 0.50000000 ? '#00e9f2' : '#26343c'",
+            "id": "speed_graph_2",
+            "type": "path"
+        },
+        {
+            "d": "M 831 518 L 874 518 L 854 539 L 811 539 Z",
+            "fill": "speed_scale > 0 && speed_kmh >= speed_scale * 0.66666667 ? '#00e9f2' : '#26343c'",
+            "id": "speed_graph_3",
+            "type": "path"
+        },
+        {
+            "d": "M 875 518 L 917 518 L 897 539 L 855 539 Z",
+            "fill": "speed_scale > 0 && speed_kmh >= speed_scale * 0.83333333 ? '#00e9f2' : '#26343c'",
+            "id": "speed_graph_4",
+            "type": "path"
+        },
+        {
+            "d": "M 918 518 L 1007 518 L 987 539 L 898 539 Z",
+            "fill": "speed_scale > 0 && speed_kmh >= speed_scale * 1.00000000 ? '#00e9f2' : '#26343c'",
+            "id": "speed_graph_5",
+            "type": "path"
+        },
+        {
+            "id": "bluetooth_status",
+            "rect": [
+                215,
+                451,
+                30,
+                36
+            ],
+            "type": "bluetooth"
+        },
+        {
+            "fill": "#11161b",
+            "id": "scooter_label_cover",
+            "rect": [
+                449,
+                284,
+                133,
+                30
+            ],
+            "type": "shape",
+            "visible": "is_368g"
+        },
+        {
+            "align": "center",
+            "color": "#ffffff",
+            "id": "scooter_label",
+            "italic": true,
+            "rect": [
+                449,
+                284,
+                133,
+                30
+            ],
+            "size": 24,
+            "text": "RPM",
+            "type": "text",
+            "visible": "is_368g",
+            "weight": 700
+        }
+    ],
+    "fonts": [
+        "fonts/SairaSemiCondensed-Medium.ttf",
+        "fonts/SairaSemiCondensed-SemiBold.ttf",
+        "fonts/SairaSemiCondensed-Bold.ttf",
+        "fonts/SairaSemiCondensed-ExtraBold.ttf"
+    ],
+    "format": 1,
+    "id": "sport-cyan-race-v3",
+    "key_at": [
+        750,
+        26
+    ],
+    "name": "Sport Cyan Race V3",
+    "size": [
+        1280,
+        720
+    ],
+    "version": "1.2"
+}

@@ -1,0 +1,10 @@
+Sport Cyan Race V3
+Author: oldking80
+
+Original skin content: Creative Commons Attribution-NonCommercial 4.0 International (CC-BY-NC-4.0); see LICENSE.txt.
+
+Warning lamp and related icon artwork includes material adapted from OpenLauncher examples, copyright (c) 2026 Manel Alonso and Aleksander Petrov, MIT License; see LICENSE-OPENLAUNCHER-MIT.txt.
+
+Saira SemiCondensed fonts: licensed under the SIL Open Font License; see fonts/OFL.txt.
+
+The background was created for this skin using image generation; the skin layout was assembled and edited in the OpenLauncher skin editor.
