@@ -2,8 +2,8 @@
  "format": 1,
  "id": "r703t-data14",
  "name": "703T Duo 1.5",
- "author": "703T Project",
- "version": "1.5.1",
+ "author": "lixia0225",
+ "version": "1.5.2",
  "description": "703T Sport, Track and DVR page when connected; seat and grip status, native Quick Bar left to the MCU. Stationary testing only. Adjusted by OpenLauncher: oil and coolant warnings, earlier low fuel, fault codes, key lamp position.",
  "size": [
   1280,
