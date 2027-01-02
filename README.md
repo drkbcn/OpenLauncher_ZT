@@ -11,6 +11,10 @@
 An alternative instrument cluster interface for Zontes motorcycles with a TFT display, for testing
 and closed-circuit use. It installs on top of the original system and can be removed whenever you like.
 
+## [Browse the skins catalog →](https://drkbcn.github.io/OpenLauncher_ZT/)
+
+[![Browse the skins catalog](https://img.shields.io/badge/SKINS_CATALOG-see_them_all_and_download-e8731a?style=for-the-badge)](https://drkbcn.github.io/OpenLauncher_ZT/)
+
 ![OpenLauncher on the dash](img/default.png)
 
 This repository is where we publish the **binaries** of OpenLauncher. There is no source code here;
